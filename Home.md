@@ -213,6 +213,66 @@ Las aplicaciones se comunican mediante sockets, lo que permite la transmisión d
 
 Finalmente, se realizaron pruebas de conectividad para verificar el correcto funcionamiento de la topología y la configuración de las VLANs y el enrutamiento inter-VLAN. Se llevaron a cabo pruebas de ping y verificación de rutas entre los dispositivos en las diferentes VLANs y segmentos de la red. Además, se evaluó la efectividad de las configuraciones de seguridad mediante pruebas de acceso a servicios restringidos y verificación de la funcionalidad de la VPN y las ACLs [4].
 
+## 4. Resultados de Configuración y Verificación
+
+Para confirmar que la configuración de la red cumple con los requisitos del laboratorio, se realizaron diversas pruebas de conectividad, funcionalidad de servicios de red, y verificación de seguridad. A continuación, se presentan los resultados obtenidos y las evidencias correspondientes.
+
+### 4.1 Verificación de Conectividad en la Red
+
+#### 4.1.1 Pruebas de Conectividad Básica
+Se realizaron pruebas de ping entre dispositivos en la misma VLAN para verificar la segmentación de red y la correcta configuración de las VLANs.
+
+Resultado: Los dispositivos dentro de la misma VLAN se comunican correctamente, confirmando la funcionalidad de la configuración de VLANs.
+Evidencia:
+1.2 Pruebas de Conectividad Inter-VLAN
+Para confirmar que el enrutamiento inter-VLAN está funcionando, se realizaron ping entre dispositivos en diferentes VLANs.
+
+Resultado: Los dispositivos en distintas VLANs pueden comunicarse correctamente a través del router, verificando que el enrutamiento inter-VLAN ha sido configurado adecuadamente.
+Evidencia:
+1.3 Pruebas de Dual Stack (IPv4 e IPv6)
+Se ejecutaron ping para direcciones IPv4 e IPv6 entre dispositivos configurados en dual-stack.
+
+Resultado: La red soporta correctamente la coexistencia de IPv4 e IPv6, permitiendo que los dispositivos dual-stack se comuniquen utilizando ambas versiones de IP.
+Evidencia:
+2. Verificación de Servicios de Red
+2.1 Verificación del Servicio DHCP
+Se comprobó la asignación automática de direcciones IP a dispositivos en las VLANs configuradas con DHCP.
+
+Resultado: Los dispositivos en las VLANs de invitados e internos reciben direcciones IP dinámicas correctamente desde el servidor DHCP.
+Evidencia:
+2.2 Verificación del Servicio DNS
+Se utilizó el comando nslookup en dispositivos cliente para comprobar la resolución de nombres de dominio internos.
+
+Resultado: Los nombres de dominio internos se resuelven en las direcciones IP correspondientes, confirmando la configuración correcta del servidor DNS.
+Evidencia:
+2.3 Verificación del Servicio HTTP/HTTPS
+Se probó el acceso al servidor web desde dispositivos con permisos de acceso a través de HTTP y HTTPS, según las restricciones configuradas.
+
+Resultado: Los dispositivos autorizados pueden acceder al servidor web como se especifica, confirmando que las restricciones de acceso están funcionando correctamente.
+Evidencia:
+3. Verificación de Seguridad
+3.1 Verificación de la VPN IPsec
+Se verificó que el tráfico entre las intranets y la DMZ está protegido mediante una VPN basada en IPsec.
+
+Resultado: El tráfico de datos entre las distintas intranets está cifrado correctamente, asegurando la confidencialidad y autenticidad de la información transmitida.
+Evidencia:
+3.2 Verificación de ACLs
+Se realizaron pruebas de acceso a servicios restringidos para verificar la efectividad de las ACLs configuradas en los routers.
+
+Resultado: Las ACLs restringen el acceso a los servicios según lo especificado, permitiendo o bloqueando el tráfico de acuerdo a las reglas definidas.
+Evidencia:
+4. Verificación de la Solución de Monitoreo (Tracker)
+4.1 Prueba de la Aplicación Tracker App
+La Tracker App en PC4 fue configurada para enviar datos de temperatura y velocidad del procesador al Tracker Server en la DMZ.
+
+Resultado: La Tracker App envía los datos de monitoreo en tiempo real al servidor, confirmando su operatividad.
+Evidencia:
+4.2 Prueba del Dashboard de Monitoreo
+El Tracker Dashboard en PC7 recibe y muestra las lecturas enviadas por la Tracker App, generando alertas cuando los valores superan los umbrales establecidos.
+
+Resultado: Las lecturas de monitoreo y alertas aparecen correctamente en el dashboard, confirmando que la solución de monitoreo funciona como se esperaba.
+Evidencia
+
 
 
 
