@@ -224,6 +224,7 @@ Para confirmar que la configuración de la red cumple con los requisitos del lab
 Se realizaron pruebas de ping entre dispositivos en la misma VLAN para verificar la segmentación de red y la correcta configuración de las VLANs.
 
 Resultado: Los dispositivos dentro de la misma VLAN se comunican correctamente, confirmando la funcionalidad de la configuración de VLANs.
+
 Evidencia:
 
 #### **4.1.2 Pruebas de Conectividad Inter-VLAN**
@@ -292,6 +293,59 @@ El Tracker Dashboard en PC7 recibe y muestra las lecturas enviadas por la Tracke
 
 Resultado: Las lecturas de monitoreo y alertas aparecen correctamente en el dashboard, confirmando que la solución de monitoreo funciona como se esperaba.
 Evidencia:
+
+## 5. Respuestas a Preguntas Guía del Procedimiento
+
+A continuación, se presentan las respuestas a las preguntas formuladas en la guía del laboratorio, abordando cada tema clave de configuración y análisis en la topología.
+
+1. Esquema de Direccionamiento IPv6 e IPv4
+
+Se desarrolló un esquema de direccionamiento detallado para ambas versiones de IP en función de las necesidades de cada segmento de la red. Para IPv4, se utilizaron subredes específicas para cada VLAN, mientras que para IPv6 se asignaron prefijos únicos a cada sección de la red. Este esquema asegura una asignación eficiente de direcciones IP y la conectividad entre dispositivos.
+
+2. Montaje de la Topología de Red
+
+La topología fue montada en Cisco Packet Tracer utilizando el modelo de router 2811, switches 2960 y un Multilayer Switch (MLSW) 3650 para la intranet de Madrid. Se configuraron los dispositivos para soportar la segmentación mediante VLANs y la comunicación entre ellas, siguiendo las directrices de configuración básica de los routers y switches.
+
+3. Configuración de Servicios de Red IPv6 e IPv4
+
+Para asignar direcciones IP de forma eficiente, se configuró DHCP en las VLANs de invitados e internos para IPv4, mientras que en IPv6, se usó SLAAC combinado con DHCPv6 para la asignación automática de direcciones en segmentos específicos. Los servidores de DNS y HTTP fueron configurados en la DMZ, permitiendo el acceso controlado a los servicios web de la empresa.
+
+4. Configuración de Filtros de Paquetes para Acceso Web
+
+Se implementaron Access Control Lists (ACLs) para cumplir con los requisitos de acceso web:
+Los usuarios de la Intranet Bogotá acceden al servidor web mediante HTTPS (puerto 443), mientras que los invitados usan HTTP (puerto 80).
+Los invitados en la Intranet Madrid solo tienen acceso a HTTP (puerto 80), mientras que los usuarios internos acceden a través de HTTPS (puerto 443).
+Estas ACLs fueron configuradas en los routers de las intranets y el acceso fue controlado con un servidor DNS, utilizando un dominio personalizado en el formato indicado.
+
+5. Protocolos para Comunicación Intra e Inter VLAN y Enrutamiento
+
+Se configuraron enlaces trunk con el estándar IEEE 802.1q en los switches para la comunicación entre VLANs.
+En los routers, se implementaron OSPFv2 para IPv4 y EIGRPv6 para IPv6, permitiendo el enrutamiento entre VLANs y la redistribución de protocolos para gestionar el tráfico tanto en IPv4 como en IPv6.
+
+6. Servicios de Migración y Seguridad entre Intranets
+
+Se utilizó un túnel IPv6 sobre IPv4 para permitir que los dispositivos en IPv6 puedan comunicarse a través de la infraestructura IPv4.
+Para la seguridad entre las Intranets Bogotá y Madrid, se configuró una VPN con IPsec, asegurando una conexión cifrada y autenticada que protege el tráfico de datos entre las dos intranets.
+
+7. Configuración de SNMP para Gestión de Red
+
+SNMP fue configurado en ambas intranets, restringiendo el acceso de gestión a los PCs internos mediante ACLs para denegar el acceso a las VLANs no autorizadas. Esto asegura que solo los dispositivos en la red interna tengan capacidades de gestión sobre sus respectivas intranets.
+
+8. Servicios Adicionales para la Funcionalidad de la Red
+
+No se identificaron servicios adicionales más allá de los requeridos en el laboratorio, ya que todos los requisitos funcionales y de seguridad fueron cubiertos mediante la configuración de DHCP, DNS, HTTP, Dual Stack, Tunneling y VPN.
+
+9. Solución de Seguimiento de Activos: Tracker
+
+La solución Tracker fue implementada con tres aplicaciones:
+Tracker App en PC4 en la Intranet Bogotá, que genera lecturas de temperatura y velocidad de reloj y envía datos al Tracker Server.
+Tracker Server en la DMZ, que recibe y reenvía datos al Tracker Dashboard.
+Tracker Dashboard en PC7 en la Intranet Madrid, donde se visualizan los datos y se generan alertas si las lecturas superan los umbrales de 40°C y 3.5 GHz.
+
+10. Documentación de Configuraciones
+
+Las configuraciones de los routers y switches fueron documentadas mediante la exportación de show running-config en un archivo .txt, permitiendo revisar y respaldar cada configuración realizada en la topología.
+
 
 
 
