@@ -87,6 +87,10 @@ El espacio de direccionamiento original asignado es 2001:1200:A16::/48, el cual 
 
 ### 3.3 Configuración de VLANs y Trunks
 
+![show vlan brief SW1_Intranet](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/show_vlan_brief_SW_BOG.png)
+
+![Show vlan brief MLS_Intranet Madrir](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/show_vlan_brief_ML_MADRID.png)
+
 Para segmentar la red, se configuraron varias VLANs en los switches de cada intranet. Las VLANs separan los diferentes tipos de dispositivos y usuarios, mejorando la seguridad y organización de la red. Además, se configuraron enlaces trunk en los switches y en el router principal para permitir el tráfico inter-VLAN a través de las interfaces de router [6].
 
 1. **VLAN de Invitados**: Para dispositivos con acceso limitado.
@@ -99,17 +103,99 @@ Para segmentar la red, se configuraron varias VLANs en los switches de cada intr
 Se configuraron servicios esenciales para el correcto funcionamiento de la red y la administración de los dispositivos:
 
 * **DHCP**: Configurado en el servidor de cada intranet para la asignación dinámica de direcciones IPv4 a dispositivos en las VLANs de invitados e internos.
+
+**Configuración los pools DHCPv6 para cada VLAN.**
+
+**Router R1_BOG**
+
+```
+R1_BOG(config)# ipv6 dhcp pool VLAN_Guest
+R1_BOG(config-dhcpv6)# address prefix 2001:1200:A16:AA::/64
+R1_BOG(config-dhcpv6)# dns-server 2001:1200:C16:1::3
+R1_BOG(config-dhcpv6)# exit
+
+R1_BOG(config)# ipv6 dhcp pool VLAN_Internal
+R1_BOG(config-dhcpv6)# address prefix 2001:1200:A16:BB::/64
+R1_BOG(config-dhcpv6)# dns-server 2001:1200:C16:1::3
+R1_BOG(config-dhcpv6)# exit
+
+R1_BOG(config)# ipv6 dhcp pool VLAN_Servers
+R1_BOG(config-dhcpv6)# address prefix 2001:1200:A16:CC::/64
+R1_BOG(config-dhcpv6)# dns-server 2001:1200:C16:1::3
+R1_BOG(config-dhcpv6)# exit
+
+R1_BOG(config)# ipv6 dhcp pool VLAN_Native
+R1_BOG(config-dhcpv6)# address prefix 2001:1200:A16:EE::/64
+R1_BOG(config-dhcpv6)# dns-server 2001:1200:C16:1::3
+R1_BOG(config-dhcpv6)# exit
+```
+R2_ESP
+
+```
+R2_ESP(config)# ipv6 dhcp pool VLAN_Guest
+R2_ESP(config-dhcpv6)# address prefix 2001:1200:B26:50::/64
+R2_ESP(config-dhcpv6)# dns-server 2001:1200:C16:1::3
+R2_ESP(config-dhcpv6)# exit
+
+R2_ESP(config)# ipv6 dhcp pool VLAN_Internal
+R2_ESP(config-dhcpv6)# address prefix 2001:1200:B26:60::/64
+R2_ESP(config-dhcpv6)# dns-server 2001:1200:C16:1::3
+R2_ESP(config-dhcpv6)# exit
+
+R2_ESP(config)# ipv6 dhcp pool VLAN_Servers
+R2_ESP(config-dhcpv6)# address prefix 2001:1200:B26:70::/64
+R2_ESP(config-dhcpv6)# dns-server 2001:1200:C16:1::3
+R2_ESP(config-dhcpv6)# exit
+
+R2_ESP(config)# ipv6 dhcp pool VLAN_Native
+R2_ESP(config-dhcpv6)# address prefix 2001:1200:B26:80::/64
+R2_ESP(config-dhcpv6)# dns-server 2001:1200:C16:1::3
+R2_ESP(config-dhcpv6)# exit
+```
+
 * **DNS**: Configurado en el servidor DNS de la DMZ para resolver nombres de dominio internos y facilitar el acceso a servicios mediante nombres en lugar de direcciones IP.
+
+**Verificación de Configuración DNS con nslookup**
+
+![nslookup](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/nslookup.png)
+
+**Configuración DNS**
+
+![DNS](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/DNS.png)
+
 * **HTTP/HTTPS**: Configuración del servidor web en la DMZ para ofrecer servicios web y permitir el acceso según las restricciones establecidas en la guía del laboratorio [1].
 
 ### 3.5 Implementación de Dual Stack y Tunneling para Migración
 
+**Coexistencia del tráfico dual-stack**
+
+**Ping desde PC2 a PC7**
+
+![ping PC2 a PC7](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/ping%20PC2%20a%20PC7.png)
+
+**Ping desde PC7 a PC2**
+
+![Ping desde PC7 a PC2](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/ping%20PC7%20a%20PC2.png)
+
 Para permitir la coexistencia de IPv4 e IPv6, se aplicaron los siguientes métodos de migración:
 
 * **Dual Stack**: Configuración en routers y dispositivos clave para soportar ambos protocolos simultáneamente, permitiendo la comunicación en IPv4 e IPv6 según sea necesario.
+
 * **Tunneling IPv6 sobre IPv4**: Se implementó un túnel para encapsular tráfico IPv6 dentro de paquetes IPv4, asegurando la conectividad entre segmentos IPv6 a través de una red basada en IPv4 [5].
 
 ### 3.6 Configuración de Seguridad con VPN y ACLs
+
+**Configuración IPsec**
+
+![IPsec](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/IPsec.png)
+
+**Tráfico IPsec**
+
+![trafico IPsec](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/trafico%20IPsec.png)
+
+**Reglas de las ACLs** 
+
+![ACLs](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/ACLs.png)
 
 Para proteger las comunicaciones entre las intranets y la DMZ, se configuró una VPN basada en IPsec entre los routers de las distintas ubicaciones. Esta configuración asegura que los datos sensibles se transmitan de manera cifrada y autenticada. Adicionalmente, se aplicaron Access Control Lists (ACLs) para restringir el acceso a ciertos servicios, como HTTP y HTTPS, según el perfil de usuario y la ubicación en la red [2].
 
