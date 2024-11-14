@@ -29,24 +29,31 @@ Este proyecto demuestra la importancia de diseñar una infraestructura de red ca
 Este laboratorio tiene como objetivo principal la implementación de una red empresarial en la que coexisten los protocolos IPv4 e IPv6, utilizando un enfoque dual-stack y tecnologías de seguridad avanzadas. A continuación, se presentan los objetivos específicos:
 
 **1. Desarrollar un esquema de direccionamiento IPv4 e IPv6**
+
 Crear un esquema de direccionamiento eficiente que permita la coexistencia de ambas versiones del protocolo en la red. Este esquema debe asegurar la conectividad y escalabilidad necesarias para soportar servicios y dispositivos en distintos segmentos de la red.
 
 **2. Configurar una topología de red dual-stack en Cisco Packet Tracer**
+
 Implementar una topología de red en Cisco Packet Tracer que soporte tanto IPv4 como IPv6, utilizando VLANs para segmentar la red y facilitar la administración de dispositivos. La topología debe incluir routers, switches y dispositivos terminales configurados para operar en un entorno de coexistencia de protocolos.
 
 **3. Implementar servicios esenciales de red (DHCP, DNS, HTTP)**
+
 Configurar servicios de red básicos para optimizar la administración de direcciones IP y la resolución de nombres de dominio, asegurando que todos los dispositivos en la red puedan comunicarse de manera eficiente y acceder a servicios críticos.
 
 **4. Implementar métodos de migración de IPv4 a IPv6**
+
 Aplicar tecnologías de migración como Dual Stack y Tunneling para permitir la interoperabilidad entre dispositivos en redes IPv4 e IPv6. Estos métodos garantizarán que la red pueda adaptarse a la transición hacia IPv6 sin afectar la conectividad de los dispositivos que aún dependen de IPv4 [5].
 
 **5. Configurar una VPN basada en IPsec para la seguridad de la red**
+
 Establecer una conexión segura entre las distintas intranets mediante una VPN con IPsec, protegiendo los datos sensibles que se transmiten a través de la red y garantizando la confidencialidad y autenticidad de las comunicaciones [2].
 
 **6. Desarrollar la solución Tracker para el monitoreo de activos**
+
 Implementar una aplicación de monitoreo en tiempo real que permita seguir el estado de activos críticos en la red, como la temperatura y la velocidad del procesador de los dispositivos. La aplicación debe generar alertas cuando se superen los valores definidos, utilizando sockets para la comunicación entre aplicaciones [3].
 
 **7. Evaluar y verificar la configuración mediante pruebas de conectividad y seguridad**
+
 Realizar pruebas exhaustivas de conectividad entre dispositivos y segmentos de la red, verificando el funcionamiento de las VLANs, el enrutamiento inter-VLAN y los métodos de migración. También se evaluará la efectividad de las configuraciones de seguridad y de la aplicación de monitoreo.
 
 ## 3. Metodología
