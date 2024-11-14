@@ -225,19 +225,27 @@ Se realizaron pruebas de ping entre dispositivos en la misma VLAN para verificar
 
 Resultado: Los dispositivos dentro de la misma VLAN se comunican correctamente, confirmando la funcionalidad de la configuración de VLANs.
 
-Evidencia:
+Evidencia: Ping entre dispositivos dentro de la misma VLAN
+
+![WhatsApp Image 2024-11-14 at 13 35 24_fb88baf5](https://github.com/user-attachments/assets/19d281a1-fae0-481e-9b98-74b9eb3adabe)
+
+![WhatsApp Image 2024-11-14 at 13 35 25_6b22104b](https://github.com/user-attachments/assets/51f5dc9b-a75b-4a7d-8180-3caa9f2615c8)
 
 #### **4.1.2 Pruebas de Conectividad Inter-VLAN**
 Para confirmar que el enrutamiento inter-VLAN está funcionando, se realizaron ping entre dispositivos en diferentes VLANs.
 
 Resultado: Los dispositivos en distintas VLANs pueden comunicarse correctamente a través del router, verificando que el enrutamiento inter-VLAN ha sido configurado adecuadamente.
-Evidencia:
+
+Evidencia: Ping desde dispositivos desde diferentes VLANs
+
+![WhatsApp Image 2024-11-14 at 13 41 22_7bdb62f3](https://github.com/user-attachments/assets/a125713d-fa98-4774-bf45-f7418eb78d58)
+
+![WhatsApp Image 2024-11-14 at 13 41 22_91a48e13](https://github.com/user-attachments/assets/0e26358f-4f3d-4919-b2e4-f7865bb3888e)
 
 #### **4.1.3 Pruebas de Dual Stack (IPv4 e IPv6)**
 Se ejecutaron ping para direcciones IPv4 e IPv6 entre dispositivos configurados en dual-stack.
 
 Resultado: La red soporta correctamente la coexistencia de IPv4 e IPv6, permitiendo que los dispositivos dual-stack se comuniquen utilizando ambas versiones de IP.
-Evidencia:
 
 ### **4.2. Verificación de Servicios de Red**
 
@@ -246,21 +254,40 @@ Evidencia:
 Se comprobó la asignación automática de direcciones IP a dispositivos en las VLANs configuradas con DHCP.
 
 Resultado: Los dispositivos en las VLANs de invitados e internos reciben direcciones IP dinámicas correctamente desde el servidor DHCP.
-Evidencia:
+
+Evidencia: Verificación DHCP
+
+![WhatsApp Image 2024-11-14 at 13 42 54_7b3a1e7b](https://github.com/user-attachments/assets/6d82b3b3-e61d-4814-a192-b59bab8554a8)
 
 #### **4.2.2 Verificación del Servicio DNS**
 
 Se utilizó el comando nslookup en dispositivos cliente para comprobar la resolución de nombres de dominio internos.
 
 Resultado: Los nombres de dominio internos se resuelven en las direcciones IP correspondientes, confirmando la configuración correcta del servidor DNS.
-Evidencia:
 
 #### **4.2.3 Verificación del Servicio HTTP/HTTPS**
 
 Se probó el acceso al servidor web desde dispositivos con permisos de acceso a través de HTTP y HTTPS, según las restricciones configuradas.
 
 Resultado: Los dispositivos autorizados pueden acceder al servidor web como se especifica, confirmando que las restricciones de acceso están funcionando correctamente.
-Evidencia:
+
+Evidencia: 
+
+Acceder HTTP desde pc interno
+
+![WhatsApp Image 2024-11-14 at 13 46 10_6ec1e92c](https://github.com/user-attachments/assets/3d88f42d-891f-40a9-90ce-3f921619d496)
+
+Acceder HTTPs pc interno
+
+![WhatsApp Image 2024-11-14 at 13 46 37_1ca5d174](https://github.com/user-attachments/assets/7c9a582c-7041-457e-85b9-12a3f30952b0)
+
+Acceder HTTP PC Guest
+
+![WhatsApp Image 2024-11-14 at 13 48 19_6b3af76d](https://github.com/user-attachments/assets/e7993750-a122-4e68-88ef-c2abdc611151)
+
+Acceder HTTPs Guest
+
+![WhatsApp Image 2024-11-14 at 13 49 05_17209db3](https://github.com/user-attachments/assets/1ea394e9-511e-40b8-b182-892159e2653d)
 
 ### **4.3. Verificación de Seguridad**
 
@@ -269,14 +296,12 @@ Evidencia:
 Se verificó que el tráfico entre las intranets y la DMZ está protegido mediante una VPN basada en IPsec.
 
 Resultado: El tráfico de datos entre las distintas intranets está cifrado correctamente, asegurando la confidencialidad y autenticidad de la información transmitida.
-Evidencia:
 
 #### **4.3.2 Verificación de ACLs**
 
 Se realizaron pruebas de acceso a servicios restringidos para verificar la efectividad de las ACLs configuradas en los routers.
 
 Resultado: Las ACLs restringen el acceso a los servicios según lo especificado, permitiendo o bloqueando el tráfico de acuerdo a las reglas definidas.
-Evidencia:
 
 ### **4.4. Verificación de la Solución de Monitoreo (Tracker)**
 
@@ -285,7 +310,14 @@ Evidencia:
 La Tracker App en PC4 fue configurada para enviar datos de temperatura y velocidad del procesador al Tracker Server en la DMZ.
 
 Resultado: La Tracker App envía los datos de monitoreo en tiempo real al servidor, confirmando su operatividad.
-Evidencia:
+
+Evidencia: Tracker app, UDP sending
+
+![WhatsApp Image 2024-11-14 at 13 53 45_468350cb](https://github.com/user-attachments/assets/381654e0-ca99-4041-bc7c-d19061a8843d)
+
+PC7 UDP receiving
+
+![WhatsApp Image 2024-11-14 at 13 57 42_0bb317ac](https://github.com/user-attachments/assets/5b240e4f-e072-433f-8f98-7ec06caa7951)
 
 #### **4.4.2 Prueba del Dashboard de Monitoreo**
 
