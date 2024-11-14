@@ -49,6 +49,21 @@ Implementar una aplicación de monitoreo en tiempo real que permita seguir el es
 7. Evaluar y verificar la configuración mediante pruebas de conectividad y seguridad
 Realizar pruebas exhaustivas de conectividad entre dispositivos y segmentos de la red, verificando el funcionamiento de las VLANs, el enrutamiento inter-VLAN y los métodos de migración. También se evaluará la efectividad de las configuraciones de seguridad y de la aplicación de monitoreo.
 
+## 3. Metodología
+
+Para lograr los objetivos planteados en este laboratorio, se siguió una metodología estructurada en varias etapas, abarcando desde el diseño de la topología hasta la configuración de servicios y la implementación de mecanismos de seguridad. A continuación, se describen los pasos principales de la metodología.
+
+### 3.1 Diseño de la Topología de Red
+
+La primera fase consistió en el diseño de una topología de red que soporta la coexistencia de IPv4 e IPv6. Utilizando Cisco Packet Tracer, se implementó una red empresarial segmentada en varias VLANs, que representan diferentes departamentos y roles dentro de la organización. La topología se dividió en las siguientes secciones:
+
+* DMZ (Zona Desmilitarizada): Contiene servidores críticos como el servidor web, el servidor DNS y el Tracker Server para monitoreo de activos.
+*Intranet Bogotá (BOG): Incluye estaciones de trabajo y dispositivos de impresión en VLANs separadas.
+*Intranet Madrid (MAD): Contiene estaciones de trabajo adicionales y un dashboard para la visualización del monitoreo de activos.
+*Internet (WAN): Red intermedia que conecta las intranets y la DMZ, utilizando IPv4 para la comunicación externa.
+
+
+
 
 
 
