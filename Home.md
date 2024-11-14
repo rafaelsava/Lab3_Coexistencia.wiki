@@ -78,20 +78,12 @@ Se desarrolló un esquema de direccionamiento detallado para ambas versiones de 
 El espacio de direccionamiento original asignado es 2001:1200:A16::/48, el cual se ha dividido en cuatro subredes IPv6 con prefijo /64 para soportar la autoconfiguración de direcciones (SLAAC). Esta configuración permite que los dispositivos generen sus direcciones automáticamente, aprovechando el amplio rango de direcciones que proporciona IPv6. Cada VLAN tiene una función específica dentro de la red, facilitando el control y la administración del tráfico.
 
 **Asignación de VLANs y Propósito**
-
-<html>
-<body>
-<!--StartFragment-->
-Subnet Description | Network Address/CIDR | First Usable Host Address
--- | -- | --
-VLAN Guest | 2001:1200:A16:AA::/64 | 2001:1200:A16:AA::1
-VLAN Internal | 2001:1200:A16:BB::/64 | 2001:1200:A16:BB::1
-VLAN Servers and Printers | 2001:1200:A16:CC::/64 | 2001:1200:A16:CC::1
-VLAN Nativa | 2001:1200:A16:EE::/64 | 2001:1200:A16:EE::1
-
-<!--EndFragment-->
-</body>
-</html>
+| Subnet Description        | Network Address/CIDR     | First Usable Host Address  |
+|---------------------------|--------------------------|----------------------------|
+| VLAN Guest                | `2001:1200:A16:AA::/64` | `2001:1200:A16:AA::1`      |
+| VLAN Internal             | `2001:1200:A16:BB::/64` | `2001:1200:A16:BB::1`      |
+| VLAN Servers and Printers | `2001:1200:A16:CC::/64` | `2001:1200:A16:CC::1`      |
+| VLAN Nativa               | `2001:1200:A16:EE::/64` | `2001:1200:A16:EE::1`      |
 
 ### 3.3 Configuración de VLANs y Trunks
 
