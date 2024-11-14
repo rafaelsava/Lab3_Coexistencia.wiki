@@ -1,6 +1,6 @@
-# Laboratorio de Redes IPv6 en Coexistencia con Redes IPv4
+# **Laboratorio de Redes IPv6 en Coexistencia con Redes IPv4**
 
-## Resumen
+## **Resumen**
 
 Este laboratorio se centra en la implementación de una red empresarial que soporta la coexistencia de IPv4 e IPv6, aprovechando tecnologías de LAN y WAN para brindar conectividad en una red corporativa. La topología se simuló en Cisco Packet Tracer, empleando un esquema de direccionamiento dual-stack (IPv4/IPv6) y configurando servicios esenciales de red como DHCP, DNS, y HTTP para facilitar la administración de dispositivos y la comunicación en la red.
 
@@ -28,25 +28,25 @@ Este proyecto demuestra la importancia de diseñar una infraestructura de red ca
 
 Este laboratorio tiene como objetivo principal la implementación de una red empresarial en la que coexisten los protocolos IPv4 e IPv6, utilizando un enfoque dual-stack y tecnologías de seguridad avanzadas. A continuación, se presentan los objetivos específicos:
 
-1. Desarrollar un esquema de direccionamiento IPv4 e IPv6
+**1. Desarrollar un esquema de direccionamiento IPv4 e IPv6**
 Crear un esquema de direccionamiento eficiente que permita la coexistencia de ambas versiones del protocolo en la red. Este esquema debe asegurar la conectividad y escalabilidad necesarias para soportar servicios y dispositivos en distintos segmentos de la red.
 
-2. Configurar una topología de red dual-stack en Cisco Packet Tracer
+**2. Configurar una topología de red dual-stack en Cisco Packet Tracer**
 Implementar una topología de red en Cisco Packet Tracer que soporte tanto IPv4 como IPv6, utilizando VLANs para segmentar la red y facilitar la administración de dispositivos. La topología debe incluir routers, switches y dispositivos terminales configurados para operar en un entorno de coexistencia de protocolos.
 
-3. Implementar servicios esenciales de red (DHCP, DNS, HTTP)
+**3. Implementar servicios esenciales de red (DHCP, DNS, HTTP)**
 Configurar servicios de red básicos para optimizar la administración de direcciones IP y la resolución de nombres de dominio, asegurando que todos los dispositivos en la red puedan comunicarse de manera eficiente y acceder a servicios críticos.
 
-4. Implementar métodos de migración de IPv4 a IPv6
+**4. Implementar métodos de migración de IPv4 a IPv6**
 Aplicar tecnologías de migración como Dual Stack y Tunneling para permitir la interoperabilidad entre dispositivos en redes IPv4 e IPv6. Estos métodos garantizarán que la red pueda adaptarse a la transición hacia IPv6 sin afectar la conectividad de los dispositivos que aún dependen de IPv4 [5].
 
-5. Configurar una VPN basada en IPsec para la seguridad de la red
+**5. Configurar una VPN basada en IPsec para la seguridad de la red**
 Establecer una conexión segura entre las distintas intranets mediante una VPN con IPsec, protegiendo los datos sensibles que se transmiten a través de la red y garantizando la confidencialidad y autenticidad de las comunicaciones [2].
 
-6. Desarrollar la solución Tracker para el monitoreo de activos
+**6. Desarrollar la solución Tracker para el monitoreo de activos**
 Implementar una aplicación de monitoreo en tiempo real que permita seguir el estado de activos críticos en la red, como la temperatura y la velocidad del procesador de los dispositivos. La aplicación debe generar alertas cuando se superen los valores definidos, utilizando sockets para la comunicación entre aplicaciones [3].
 
-7. Evaluar y verificar la configuración mediante pruebas de conectividad y seguridad
+**7. Evaluar y verificar la configuración mediante pruebas de conectividad y seguridad**
 Realizar pruebas exhaustivas de conectividad entre dispositivos y segmentos de la red, verificando el funcionamiento de las VLANs, el enrutamiento inter-VLAN y los métodos de migración. También se evaluará la efectividad de las configuraciones de seguridad y de la aplicación de monitoreo.
 
 ## 3. Metodología
@@ -59,38 +59,40 @@ Para lograr los objetivos planteados en este laboratorio, se siguió una metodol
 
 La primera fase consistió en el diseño de una topología de red que soporta la coexistencia de IPv4 e IPv6. Utilizando Cisco Packet Tracer, se implementó una red empresarial segmentada en varias VLANs, que representan diferentes departamentos y roles dentro de la organización. La topología se dividió en las siguientes secciones:
 
-* DMZ (Zona Desmilitarizada): Contiene servidores críticos como el servidor web, el servidor DNS y el Tracker Server para monitoreo de activos.
-* Intranet Bogotá (BOG): Incluye estaciones de trabajo y dispositivos de impresión en VLANs separadas.
-* Intranet Madrid (MAD): Contiene estaciones de trabajo adicionales y un dashboard para la visualización del monitoreo de activos.
-* Internet (WAN): Red intermedia que conecta las intranets y la DMZ, utilizando IPv4 para la comunicación externa.
+* **DMZ (Zona Desmilitarizada)**: Contiene servidores críticos como el servidor web, el servidor DNS y el Tracker Server para monitoreo de activos.
+* **Intranet Bogotá (BOG)**: Incluye estaciones de trabajo y dispositivos de impresión en VLANs separadas.
+* **Intranet Madrid (MAD)**: Contiene estaciones de trabajo adicionales y un dashboard para la visualización del monitoreo de activos.
+* **Internet (WAN)**: Red intermedia que conecta las intranets y la DMZ, utilizando IPv4 para la comunicación externa.
 
 ### 3.2 Esquema de Direccionamiento IPv4 e IPv6
 
 Se desarrolló un esquema de direccionamiento detallado para ambas versiones de IP, basado en las necesidades de cada segmento de la red. Para IPv4, se utilizaron subredes específicas para cada VLAN, mientras que para IPv6 se asignaron prefijos únicos a cada sección de la red. Este esquema fue diseñado para garantizar una asignación eficiente de direcciones y asegurar la conectividad entre los dispositivos, cumpliendo con los estándares de diseño estructurado de redes [5].
 
+El espacio de direccionamiento original asignado es 2001:1200:A16::/48, el cual se ha dividido en cuatro subredes IPv6 con prefijo /64 para soportar la autoconfiguración de direcciones (SLAAC). Esta configuración permite que los dispositivos generen sus direcciones automáticamente, aprovechando el amplio rango de direcciones que proporciona IPv6. Cada VLAN tiene una función específica dentro de la red, facilitando el control y la administración del tráfico.
+
 ### 3.3 Configuración de VLANs y Trunks
 
 Para segmentar la red, se configuraron varias VLANs en los switches de cada intranet. Las VLANs separan los diferentes tipos de dispositivos y usuarios, mejorando la seguridad y organización de la red. Además, se configuraron enlaces trunk en los switches y en el router principal para permitir el tráfico inter-VLAN a través de las interfaces de router [6].
 
-1. VLAN de Invitados: Para dispositivos con acceso limitado.
-2. VLAN de Internos: Para dispositivos internos de empleados.
-3. VLAN de Servidores: Para los servidores críticos.
-4. VLAN Nativa: Para administración y tráfico de gestión.
+1. **VLAN de Invitados**: Para dispositivos con acceso limitado.
+2. **VLAN de Internos**: Para dispositivos internos de empleados.
+3. **VLAN de Servidores**: Para los servidores críticos.
+4. **VLAN Nativa**: Para administración y tráfico de gestión.
 
 ### 3.4 Configuración de Servicios de Red
 
 Se configuraron servicios esenciales para el correcto funcionamiento de la red y la administración de los dispositivos:
 
-* DHCP: Configurado en el servidor de cada intranet para la asignación dinámica de direcciones IPv4 a dispositivos en las VLANs de invitados e internos.
-* DNS: Configurado en el servidor DNS de la DMZ para resolver nombres de dominio internos y facilitar el acceso a servicios mediante nombres en lugar de direcciones IP.
-* HTTP/HTTPS: Configuración del servidor web en la DMZ para ofrecer servicios web y permitir el acceso según las restricciones establecidas en la guía del laboratorio [1].
+* **DHCP**: Configurado en el servidor de cada intranet para la asignación dinámica de direcciones IPv4 a dispositivos en las VLANs de invitados e internos.
+* **DNS**: Configurado en el servidor DNS de la DMZ para resolver nombres de dominio internos y facilitar el acceso a servicios mediante nombres en lugar de direcciones IP.
+* **HTTP/HTTPS**: Configuración del servidor web en la DMZ para ofrecer servicios web y permitir el acceso según las restricciones establecidas en la guía del laboratorio [1].
 
 ### 3.5 Implementación de Dual Stack y Tunneling para Migración
 
 Para permitir la coexistencia de IPv4 e IPv6, se aplicaron los siguientes métodos de migración:
 
-* Dual Stack: Configuración en routers y dispositivos clave para soportar ambos protocolos simultáneamente, permitiendo la comunicación en IPv4 e IPv6 según sea necesario.
-* Tunneling IPv6 sobre IPv4: Se implementó un túnel para encapsular tráfico IPv6 dentro de paquetes IPv4, asegurando la conectividad entre segmentos IPv6 a través de una red basada en IPv4 [5].
+* **Dual Stack**: Configuración en routers y dispositivos clave para soportar ambos protocolos simultáneamente, permitiendo la comunicación en IPv4 e IPv6 según sea necesario.
+* **Tunneling IPv6 sobre IPv4**: Se implementó un túnel para encapsular tráfico IPv6 dentro de paquetes IPv4, asegurando la conectividad entre segmentos IPv6 a través de una red basada en IPv4 [5].
 
 ### 3.6 Configuración de Seguridad con VPN y ACLs
 
@@ -100,9 +102,9 @@ Para proteger las comunicaciones entre las intranets y la DMZ, se configuró una
 
 Se desarrolló e implementó la solución Tracker, una aplicación de monitoreo que permite seguir en tiempo real el estado de los activos informáticos en la red. La aplicación se configuró en tres componentes principales:
 
-* Tracker App: Ubicada en PC4 en la Intranet Bogotá, esta aplicación genera y envía datos de temperatura y velocidad del procesador al servidor de monitoreo.
-* Tracker Server: Ubicado en la DMZ, recibe los datos de la Tracker App y los retransmite al dashboard de monitoreo.
-* Tracker Dashboard: Ubicado en PC7 en la Intranet Madrid, donde los técnicos pueden visualizar los datos de monitoreo y recibir alertas si las variables superan los límites establecidos [3].
+* **Tracker App**: Ubicada en PC4 en la Intranet Bogotá, esta aplicación genera y envía datos de temperatura y velocidad del procesador al servidor de monitoreo.
+* **Tracker Server**: Ubicado en la DMZ, recibe los datos de la Tracker App y los retransmite al dashboard de monitoreo.
+* **Tracker Dashboard**: Ubicado en PC7 en la Intranet Madrid, donde los técnicos pueden visualizar los datos de monitoreo y recibir alertas si las variables superan los límites establecidos [3].
 
 Las aplicaciones se comunican mediante sockets, lo que permite la transmisión de datos en tiempo real entre los componentes de la solución de monitoreo.
 
