@@ -1,6 +1,7 @@
 # Laboratorio de Redes IPv6 en Coexistencia con Redes IPv4
 
 ## Resumen
+
 Este laboratorio se centra en la implementación de una red empresarial que soporta la coexistencia de IPv4 e IPv6, aprovechando tecnologías de LAN y WAN para brindar conectividad en una red corporativa. La topología se simuló en Cisco Packet Tracer, empleando un esquema de direccionamiento dual-stack (IPv4/IPv6) y configurando servicios esenciales de red como DHCP, DNS, y HTTP para facilitar la administración de dispositivos y la comunicación en la red.
 
 En este proyecto, se implementaron métodos de migración como Dual Stack y Tunneling para garantizar la interoperabilidad entre IPv4 e IPv6, asegurando la conectividad entre dispositivos que utilizan diferentes versiones del protocolo IP [1]. Además, se configuró una VPN basada en IPsec para habilitar una conexión segura entre las distintas intranets, protegiendo el tráfico de datos en la red [2].
@@ -10,6 +11,72 @@ Para el monitoreo de activos de TI en tiempo real, se desarrolló una solución 
 El laboratorio también incluyó configuraciones avanzadas de seguridad mediante el uso de Access Control Lists (ACLs) para restringir el acceso a servicios en función de los perfiles de usuario. Estas listas de control de acceso fueron configuradas en los routers de las intranets para asegurar que los dispositivos en segmentos específicos solo accedan a los servicios permitidos [4].
 
 Este proyecto no solo proporciona una red robusta y segura, sino que también demuestra la importancia de la coexistencia de IPv4 e IPv6 en entornos empresariales modernos. La infraestructura implementada permite una transición gradual a IPv6 mientras se mantiene la compatibilidad con sistemas y servicios basados en IPv4, lo cual es esencial en la era actual de redes heterogéneas [5].
+
+## 1. Introducción 
+
+La evolución de las redes de comunicación y la expansión del Internet han impulsado la necesidad de migrar de IPv4 a IPv6, principalmente debido a la limitación en el número de direcciones IP disponibles en IPv4. Sin embargo, la migración completa hacia IPv6 representa un desafío, ya que muchas redes empresariales todavía dependen de infraestructuras basadas en IPv4. En este contexto, la coexistencia de ambas versiones del protocolo es esencial para asegurar una transición sin interrupciones, garantizando al mismo tiempo la conectividad y seguridad de los servicios críticos de red [5].
+
+Este laboratorio explora la configuración y coexistencia de redes IPv4 e IPv6 en una topología de red empresarial simulada en Cisco Packet Tracer. El objetivo principal es implementar una red dual-stack, en la cual tanto IPv4 como IPv6 están configurados simultáneamente en los dispositivos de red. La topología incluye múltiples VLANs, configuraciones de enrutamiento entre segmentos de red internos y externos, y servicios de red básicos como DHCP, DNS y HTTP [1].
+
+Además de la configuración de dual-stack, se han implementado métodos de migración como Tunneling, que permite encapsular tráfico IPv6 dentro de paquetes IPv4 para asegurar la comunicación entre dispositivos que operan en redes IPv4. También se configuró una VPN basada en IPsec para proteger las comunicaciones entre las intranets, garantizando la confidencialidad y autenticidad de los datos transmitidos a través de Internet [2].
+
+Una característica innovadora de este laboratorio es la implementación de la solución Tracker, una aplicación de monitoreo en tiempo real que permite seguir el estado de los activos informáticos en la red. Esta solución se basa en la comunicación a través de sockets y permite monitorear variables críticas como la temperatura y la velocidad del procesador, generando alertas cuando los valores superan los umbrales establecidos [3].
+
+Este proyecto demuestra la importancia de diseñar una infraestructura de red capaz de soportar tanto IPv4 como IPv6, lo cual es crucial para asegurar la conectividad y escalabilidad en entornos empresariales modernos. Al finalizar el laboratorio, los participantes habrán adquirido experiencia práctica en la configuración y gestión de redes dual-stack, implementando mecanismos de seguridad avanzados y desarrollando soluciones de monitoreo remoto en un entorno de simulación realista [6].
+
+## 2. Objetivos
+
+Este laboratorio tiene como objetivo principal la implementación de una red empresarial en la que coexisten los protocolos IPv4 e IPv6, utilizando un enfoque dual-stack y tecnologías de seguridad avanzadas. A continuación, se presentan los objetivos específicos:
+
+1. Desarrollar un esquema de direccionamiento IPv4 e IPv6
+Crear un esquema de direccionamiento eficiente que permita la coexistencia de ambas versiones del protocolo en la red. Este esquema debe asegurar la conectividad y escalabilidad necesarias para soportar servicios y dispositivos en distintos segmentos de la red.
+
+2. Configurar una topología de red dual-stack en Cisco Packet Tracer
+Implementar una topología de red en Cisco Packet Tracer que soporte tanto IPv4 como IPv6, utilizando VLANs para segmentar la red y facilitar la administración de dispositivos. La topología debe incluir routers, switches y dispositivos terminales configurados para operar en un entorno de coexistencia de protocolos.
+
+3. Implementar servicios esenciales de red (DHCP, DNS, HTTP)
+Configurar servicios de red básicos para optimizar la administración de direcciones IP y la resolución de nombres de dominio, asegurando que todos los dispositivos en la red puedan comunicarse de manera eficiente y acceder a servicios críticos.
+
+4. Implementar métodos de migración de IPv4 a IPv6
+Aplicar tecnologías de migración como Dual Stack y Tunneling para permitir la interoperabilidad entre dispositivos en redes IPv4 e IPv6. Estos métodos garantizarán que la red pueda adaptarse a la transición hacia IPv6 sin afectar la conectividad de los dispositivos que aún dependen de IPv4 [5].
+
+5. Configurar una VPN basada en IPsec para la seguridad de la red
+Establecer una conexión segura entre las distintas intranets mediante una VPN con IPsec, protegiendo los datos sensibles que se transmiten a través de la red y garantizando la confidencialidad y autenticidad de las comunicaciones [2].
+
+6. Desarrollar la solución Tracker para el monitoreo de activos
+Implementar una aplicación de monitoreo en tiempo real que permita seguir el estado de activos críticos en la red, como la temperatura y la velocidad del procesador de los dispositivos. La aplicación debe generar alertas cuando se superen los valores definidos, utilizando sockets para la comunicación entre aplicaciones [3].
+
+7. Evaluar y verificar la configuración mediante pruebas de conectividad y seguridad
+Realizar pruebas exhaustivas de conectividad entre dispositivos y segmentos de la red, verificando el funcionamiento de las VLANs, el enrutamiento inter-VLAN y los métodos de migración. También se evaluará la efectividad de las configuraciones de seguridad y de la aplicación de monitoreo.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ## Referencias 
@@ -22,3 +89,5 @@ Este proyecto no solo proporciona una red robusta y segura, sino que también de
 [4] Cisco Systems, “Understanding and Configuring Access Control Lists (ACLs),” Cisco Documentation, 2024. [Online]. Available: https://www.cisco.com/c/en/us/support/docs/security
 
 [5] A. Tanenbaum and D. Wetherall, Computer Networks, 5th ed. Prentice Hall, 2011.
+
+[6] A. Tanenbaum and D. Wetherall, Computer Networks, 5th ed., Prentice Hall, 2011.
