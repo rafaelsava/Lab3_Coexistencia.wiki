@@ -58,12 +58,9 @@ Para lograr los objetivos planteados en este laboratorio, se siguió una metodol
 La primera fase consistió en el diseño de una topología de red que soporta la coexistencia de IPv4 e IPv6. Utilizando Cisco Packet Tracer, se implementó una red empresarial segmentada en varias VLANs, que representan diferentes departamentos y roles dentro de la organización. La topología se dividió en las siguientes secciones:
 
 * DMZ (Zona Desmilitarizada): Contiene servidores críticos como el servidor web, el servidor DNS y el Tracker Server para monitoreo de activos.
-
-*Intranet Bogotá (BOG): Incluye estaciones de trabajo y dispositivos de impresión en VLANs separadas.
-
-*Intranet Madrid (MAD): Contiene estaciones de trabajo adicionales y un dashboard para la visualización del monitoreo de activos.
-
-*Internet (WAN): Red intermedia que conecta las intranets y la DMZ, utilizando IPv4 para la comunicación externa.
+* Intranet Bogotá (BOG): Incluye estaciones de trabajo y dispositivos de impresión en VLANs separadas.
+* Intranet Madrid (MAD): Contiene estaciones de trabajo adicionales y un dashboard para la visualización del monitoreo de activos.
+* Internet (WAN): Red intermedia que conecta las intranets y la DMZ, utilizando IPv4 para la comunicación externa.
 
 ### 3.2 Esquema de Direccionamiento IPv4 e IPv6
 
@@ -77,6 +74,42 @@ Para segmentar la red, se configuraron varias VLANs en los switches de cada intr
 2. VLAN de Internos: Para dispositivos internos de empleados.
 3. VLAN de Servidores: Para los servidores críticos.
 4. VLAN Nativa: Para administración y tráfico de gestión.
+
+## 3.4 Configuración de Servicios de Red
+
+Se configuraron servicios esenciales para el correcto funcionamiento de la red y la administración de los dispositivos:
+
+* DHCP: Configurado en el servidor de cada intranet para la asignación dinámica de direcciones IPv4 a dispositivos en las VLANs de invitados e internos.
+* DNS: Configurado en el servidor DNS de la DMZ para resolver nombres de dominio internos y facilitar el acceso a servicios mediante nombres en lugar de direcciones IP.
+* HTTP/HTTPS: Configuración del servidor web en la DMZ para ofrecer servicios web y permitir el acceso según las restricciones establecidas en la guía del laboratorio [1].
+
+## 3.5 Implementación de Dual Stack y Tunneling para Migración
+
+Para permitir la coexistencia de IPv4 e IPv6, se aplicaron los siguientes métodos de migración:
+
+* Dual Stack: Configuración en routers y dispositivos clave para soportar ambos protocolos simultáneamente, permitiendo la comunicación en IPv4 e IPv6 según sea necesario.
+* Tunneling IPv6 sobre IPv4: Se implementó un túnel para encapsular tráfico IPv6 dentro de paquetes IPv4, asegurando la conectividad entre segmentos IPv6 a través de una red basada en IPv4 [5].
+
+## 3.6 Configuración de Seguridad con VPN y ACLs
+
+Para proteger las comunicaciones entre las intranets y la DMZ, se configuró una VPN basada en IPsec entre los routers de las distintas ubicaciones. Esta configuración asegura que los datos sensibles se transmitan de manera cifrada y autenticada. Adicionalmente, se aplicaron Access Control Lists (ACLs) para restringir el acceso a ciertos servicios, como HTTP y HTTPS, según el perfil de usuario y la ubicación en la red [2].
+
+## 3.7  Implementación de la Aplicación de Monitoreo (Tracker)
+
+Se desarrolló e implementó la solución Tracker, una aplicación de monitoreo que permite seguir en tiempo real el estado de los activos informáticos en la red. La aplicación se configuró en tres componentes principales:
+
+* Tracker App: Ubicada en PC4 en la Intranet Bogotá, esta aplicación genera y envía datos de temperatura y velocidad del procesador al servidor de monitoreo.
+* Tracker Server: Ubicado en la DMZ, recibe los datos de la Tracker App y los retransmite al dashboard de monitoreo.
+* Tracker Dashboard: Ubicado en PC7 en la Intranet Madrid, donde los técnicos pueden visualizar los datos de monitoreo y recibir alertas si las variables superan los límites establecidos [3].
+
+Las aplicaciones se comunican mediante sockets, lo que permite la transmisión de datos en tiempo real entre los componentes de la solución de monitoreo.
+
+## 3.8 Pruebas de Conectividad y Seguridad
+
+Finalmente, se realizaron pruebas de conectividad para verificar el correcto funcionamiento de la topología y la configuración de las VLANs y el enrutamiento inter-VLAN. Se llevaron a cabo pruebas de ping y verificación de rutas entre los dispositivos en las diferentes VLANs y segmentos de la red. Además, se evaluó la efectividad de las configuraciones de seguridad mediante pruebas de acceso a servicios restringidos y verificación de la funcionalidad de la VPN y las ACLs [4].
+
+
+
 
 
 
