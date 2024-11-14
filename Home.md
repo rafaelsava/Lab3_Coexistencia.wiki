@@ -66,7 +66,7 @@ La primera fase consistió en el diseño de una topología de red que soporta la
 
 Se desarrolló un esquema de direccionamiento detallado para ambas versiones de IP, basado en las necesidades de cada segmento de la red. Para IPv4, se utilizaron subredes específicas para cada VLAN, mientras que para IPv6 se asignaron prefijos únicos a cada sección de la red. Este esquema fue diseñado para garantizar una asignación eficiente de direcciones y asegurar la conectividad entre los dispositivos, cumpliendo con los estándares de diseño estructurado de redes [5].
 
-## 3.3 Configuración de VLANs y Trunks
+### 3.3 Configuración de VLANs y Trunks
 
 Para segmentar la red, se configuraron varias VLANs en los switches de cada intranet. Las VLANs separan los diferentes tipos de dispositivos y usuarios, mejorando la seguridad y organización de la red. Además, se configuraron enlaces trunk en los switches y en el router principal para permitir el tráfico inter-VLAN a través de las interfaces de router [6].
 
@@ -75,7 +75,7 @@ Para segmentar la red, se configuraron varias VLANs en los switches de cada intr
 3. VLAN de Servidores: Para los servidores críticos.
 4. VLAN Nativa: Para administración y tráfico de gestión.
 
-## 3.4 Configuración de Servicios de Red
+### 3.4 Configuración de Servicios de Red
 
 Se configuraron servicios esenciales para el correcto funcionamiento de la red y la administración de los dispositivos:
 
@@ -83,18 +83,18 @@ Se configuraron servicios esenciales para el correcto funcionamiento de la red y
 * DNS: Configurado en el servidor DNS de la DMZ para resolver nombres de dominio internos y facilitar el acceso a servicios mediante nombres en lugar de direcciones IP.
 * HTTP/HTTPS: Configuración del servidor web en la DMZ para ofrecer servicios web y permitir el acceso según las restricciones establecidas en la guía del laboratorio [1].
 
-## 3.5 Implementación de Dual Stack y Tunneling para Migración
+### 3.5 Implementación de Dual Stack y Tunneling para Migración
 
 Para permitir la coexistencia de IPv4 e IPv6, se aplicaron los siguientes métodos de migración:
 
 * Dual Stack: Configuración en routers y dispositivos clave para soportar ambos protocolos simultáneamente, permitiendo la comunicación en IPv4 e IPv6 según sea necesario.
 * Tunneling IPv6 sobre IPv4: Se implementó un túnel para encapsular tráfico IPv6 dentro de paquetes IPv4, asegurando la conectividad entre segmentos IPv6 a través de una red basada en IPv4 [5].
 
-## 3.6 Configuración de Seguridad con VPN y ACLs
+### 3.6 Configuración de Seguridad con VPN y ACLs
 
 Para proteger las comunicaciones entre las intranets y la DMZ, se configuró una VPN basada en IPsec entre los routers de las distintas ubicaciones. Esta configuración asegura que los datos sensibles se transmitan de manera cifrada y autenticada. Adicionalmente, se aplicaron Access Control Lists (ACLs) para restringir el acceso a ciertos servicios, como HTTP y HTTPS, según el perfil de usuario y la ubicación en la red [2].
 
-## 3.7  Implementación de la Aplicación de Monitoreo (Tracker)
+### 3.7  Implementación de la Aplicación de Monitoreo (Tracker)
 
 Se desarrolló e implementó la solución Tracker, una aplicación de monitoreo que permite seguir en tiempo real el estado de los activos informáticos en la red. La aplicación se configuró en tres componentes principales:
 
@@ -104,7 +104,7 @@ Se desarrolló e implementó la solución Tracker, una aplicación de monitoreo 
 
 Las aplicaciones se comunican mediante sockets, lo que permite la transmisión de datos en tiempo real entre los componentes de la solución de monitoreo.
 
-## 3.8 Pruebas de Conectividad y Seguridad
+### 3.8 Pruebas de Conectividad y Seguridad
 
 Finalmente, se realizaron pruebas de conectividad para verificar el correcto funcionamiento de la topología y la configuración de las VLANs y el enrutamiento inter-VLAN. Se llevaron a cabo pruebas de ping y verificación de rutas entre los dispositivos en las diferentes VLANs y segmentos de la red. Además, se evaluó la efectividad de las configuraciones de seguridad mediante pruebas de acceso a servicios restringidos y verificación de la funcionalidad de la VPN y las ACLs [4].
 
