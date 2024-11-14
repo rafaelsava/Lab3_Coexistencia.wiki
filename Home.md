@@ -73,6 +73,8 @@ La primera fase consistió en el diseño de una topología de red que soporta la
 
 ### 3.2 Esquema de Direccionamiento IPv4 e IPv6
 
+
+
 Se desarrolló un esquema de direccionamiento detallado para ambas versiones de IP, basado en las necesidades de cada segmento de la red. Para IPv4, se utilizaron subredes específicas para cada VLAN, mientras que para IPv6 se asignaron prefijos únicos a cada sección de la red. Este esquema fue diseñado para garantizar una asignación eficiente de direcciones y asegurar la conectividad entre los dispositivos, cumpliendo con los estándares de diseño estructurado de redes [5].
 
 El espacio de direccionamiento original asignado es 2001:1200:A16::/48, el cual se ha dividido en cuatro subredes IPv6 con prefijo /64 para soportar la autoconfiguración de direcciones (SLAAC). Esta configuración permite que los dispositivos generen sus direcciones automáticamente, aprovechando el amplio rango de direcciones que proporciona IPv6. Cada VLAN tiene una función específica dentro de la red, facilitando el control y la administración del tráfico.
@@ -84,6 +86,24 @@ El espacio de direccionamiento original asignado es 2001:1200:A16::/48, el cual 
 | VLAN Internal             | `2001:1200:A16:BB::/64` | `2001:1200:A16:BB::1`      |
 | VLAN Servers and Printers | `2001:1200:A16:CC::/64` | `2001:1200:A16:CC::1`      |
 | VLAN Nativa               | `2001:1200:A16:EE::/64` | `2001:1200:A16:EE::1`      |
+
+El espacio de direccionamiento IPv6 original para la Intranet Madrid es 2001:1200:B26::/48, el cual se subdividió en cuatro subredes con prefijo /64. Este tamaño de subred permite la autoconfiguración de direcciones (SLAAC), optimizando la administración de dispositivos dentro de cada VLAN.
+
+* VLAN Guest (2001:1200:B26:50::/64): Red destinada a los dispositivos de invitados, garantizando un entorno aislado y seguro.
+
+* VLAN Internal (2001:1200:B26:60::/64): Subred principal para los dispositivos internos, proporcionando un acceso confiable y controlado a los recursos internos de la red.
+
+* VLAN Servers and Printers (2001:1200:B26:70::/64): Segmento específico para servidores e impresoras, permitiendo una administración más segura y dedicada para estos recursos.
+
+* VLAN Nativa (2001:1200:B26:70::/64): Similar a la configuración en otras áreas de la red, esta subred se reserva para la comunicación nativa y puede incluir dispositivos de administración o conexiones sin restricciones específicas.
+
+
+| Subnet Description         | Network Address/CIDR        | First Usable Host Address     |
+|----------------------------|-----------------------------|-------------------------------|
+| VLAN Guest                 | `2001:1200:B26:50::/64`    | `2001:1200:B26:50::1`         |
+| VLAN Internal              | `2001:1200:B26:60::/64`    | `2001:1200:B26:60::1`         |
+| VLAN Servers and Printers  | `2001:1200:B26:70::/64`    | `2001:1200:B26:70::1`         |
+| VLAN Nativa                | `2001:1200:B26:70::/64`    | `2001:1200:B26:70::1`         |
 
 ### 3.3 Configuración de VLANs y Trunks
 
