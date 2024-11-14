@@ -58,9 +58,25 @@ Para lograr los objetivos planteados en este laboratorio, se siguió una metodol
 La primera fase consistió en el diseño de una topología de red que soporta la coexistencia de IPv4 e IPv6. Utilizando Cisco Packet Tracer, se implementó una red empresarial segmentada en varias VLANs, que representan diferentes departamentos y roles dentro de la organización. La topología se dividió en las siguientes secciones:
 
 * DMZ (Zona Desmilitarizada): Contiene servidores críticos como el servidor web, el servidor DNS y el Tracker Server para monitoreo de activos.
+
 *Intranet Bogotá (BOG): Incluye estaciones de trabajo y dispositivos de impresión en VLANs separadas.
+
 *Intranet Madrid (MAD): Contiene estaciones de trabajo adicionales y un dashboard para la visualización del monitoreo de activos.
+
 *Internet (WAN): Red intermedia que conecta las intranets y la DMZ, utilizando IPv4 para la comunicación externa.
+
+### 3.2 Esquema de Direccionamiento IPv4 e IPv6
+
+Se desarrolló un esquema de direccionamiento detallado para ambas versiones de IP, basado en las necesidades de cada segmento de la red. Para IPv4, se utilizaron subredes específicas para cada VLAN, mientras que para IPv6 se asignaron prefijos únicos a cada sección de la red. Este esquema fue diseñado para garantizar una asignación eficiente de direcciones y asegurar la conectividad entre los dispositivos, cumpliendo con los estándares de diseño estructurado de redes [5].
+
+## 3.3 Configuración de VLANs y Trunks
+
+Para segmentar la red, se configuraron varias VLANs en los switches de cada intranet. Las VLANs separan los diferentes tipos de dispositivos y usuarios, mejorando la seguridad y organización de la red. Además, se configuraron enlaces trunk en los switches y en el router principal para permitir el tráfico inter-VLAN a través de las interfaces de router [6].
+
+1. VLAN de Invitados: Para dispositivos con acceso limitado.
+2. VLAN de Internos: Para dispositivos internos de empleados.
+3. VLAN de Servidores: Para los servidores críticos.
+4. VLAN Nativa: Para administración y tráfico de gestión.
 
 
 
