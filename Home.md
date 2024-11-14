@@ -55,6 +55,7 @@ Para lograr los objetivos planteados en este laboratorio, se siguió una metodol
 
 ### 3.1 Diseño de la Topología de Red
 
+
 La primera fase consistió en el diseño de una topología de red que soporta la coexistencia de IPv4 e IPv6. Utilizando Cisco Packet Tracer, se implementó una red empresarial segmentada en varias VLANs, que representan diferentes departamentos y roles dentro de la organización. La topología se dividió en las siguientes secciones:
 
 * DMZ (Zona Desmilitarizada): Contiene servidores críticos como el servidor web, el servidor DNS y el Tracker Server para monitoreo de activos.
