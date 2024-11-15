@@ -488,28 +488,128 @@ Ir a 3.1 Diseño de la Topología de Red
 
 3. Configuración de Servicios de Red IPv6 e IPv4
 
-Ir a 3.4 Configuración de Servicios de Red
+Ir a 3.5 Configuración de Servicios de Red
 
 4. Configuración de Filtros de Paquetes para Acceso Web
 
-Ir a 3.6 Configuración de seguridad por VPN y ACLs
+Ir a 3.7 Configuración de seguridad por VPN y ACLs
 
 5. Protocolos para Comunicación Intra e Inter VLAN y Enrutamiento
 
-FALTANTE
+Ir a 3.4 Enrutamiento y comunicación Inter e Intra VLANs
 
 6. Servicios de Migración y Seguridad entre Intranets
 
-Ir a 3.5 Implementación de tunneling para migración
-Ir a 3.6 Configuración de seguridad por VPN y ACLs
+Ir a 3.6 Implementación de tunneling para migración
+Ir a 3.7 Configuración de seguridad por VPN y ACLs
 
 7. Configuración de SNMP para Gestión de Red
 
-FALTANTE
+Ir a 3.5 Configuración de Servicios de Red
 
 8. Servicios Adicionales para la Funcionalidad de la Red
 
-No se identificaron servicios adicionales más allá de los requeridos en el laboratorio, ya que todos los requisitos funcionales y de seguridad fueron cubiertos mediante la configuración de DHCP, DNS, HTTP, Dual Stack, Tunneling y VPN.
+En cuanto a servicios adicionales, se implementó un servidor extra en la zona DMZ, con el fin de desarrollar el bono. Su configuración y verificación se presenta aquí y mas adelante se desarrolla.
+
+```
+var socket;
+var count = 0;
+
+// Variables globales para almacenar los datos recibidos
+var temperature = 0;
+var frequency = 0;
+
+function setup() {
+    socket = new UDPSocket();
+
+    // Al recibir datos por UDP
+    socket.onReceive = function(ip, port, data) {
+        Serial.println("received from: " + ip + ":" + port + ": " + data);
+
+        // Intentar parsear los datos como JSON
+        try {
+            var parsedData = JSON.parse(data);
+            temperature = parsedData.temperature;
+            frequency = parsedData.frequency;
+            Serial.println("Datos parseados como JSON: Temperatura = " + temperature + ", Frecuencia = " + frequency);
+        } catch (e) {
+            // Si falla, asumir que los datos están separados por comas
+            var parts = data.split(',');
+            if (parts.length >= 2) {
+                temperature = parseFloat(parts[0]); // Asegurar que sean números
+                frequency = parseFloat(parts[1]);
+                Serial.println("Datos parseados como CSV: Temperatura = " + temperature + ", Frecuencia = " + frequency);
+            } else {
+                Serial.println("Formato de datos no reconocido.");
+            }
+        }
+    };
+
+    // Iniciar el socket UDP en el puerto 9001
+    var udpStarted = socket.begin(9001);
+    Serial.println("UDP iniciado en el puerto 9001: " + udpStarted);
+
+    // Configurar la ruta principal "/"
+    HTTPServer.route("/", function(url, res) {
+        console.log("Solicitud recibida para /");
+
+        // Determinar el estado basado en temperatura y frecuencia
+        var statusLabel = "";
+        if (temperature > 40 && frequency > 3.5) {
+            statusLabel = "<p style='color: red; font-weight: bold;'>NIVELES CRITICOS</p>";
+        } else {
+            statusLabel = "<p style='color: green; font-weight: bold;'>Niveles normales</p>";
+        }
+
+        // Respuesta HTML que incluye la metaetiqueta para auto-recargar y el estado crítico
+        var htmlContent = "<!DOCTYPE html>" +
+            "<html lang='es'>" +
+            "<head>" +
+            "<meta charset='UTF-8'>" +
+            "<title>lrs</title>" + // 
+            "<meta http-equiv='refresh' content='1'>" + // Auto-recarga cada 5 segundos
+            "<style>" +
+            "body { background-color: #e0f7fa; color: #00695c; font-family: 'Arial', sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; }" +
+            "p { font-size: 1.2rem; margin-top: 10px; }" +
+            ".data { margin-top: 30px; }" +
+            "</style>" +
+            "</head>" +
+            "<body>" +
+            // <h1> eliminado
+            "<p>Luis Ramirez, Rafael Salcedo, Santiago Gutierres</p>" +
+            "<div class='data'>" +
+            "<p id='temperature'>Temperatura: " + temperature + "</p>" +
+            "<p id='frequency'>Frecuencia: " + frequency + "</p>" +
+            "</div>" +
+            // Etiqueta de estado crítico o normal
+            statusLabel +
+            "</body>" +
+            "</html>";
+
+        // Enviar la respuesta HTML
+        res.send(htmlContent);
+    });
+
+    // Ruta para proporcionar los datos en formato JSON (opcional si usas auto-recarga)
+    HTTPServer.route("/data", function(url, res) {
+        res.setHeader('Content-Type', 'application/json'); // Asegurar el tipo de contenido
+        var jsonData = JSON.stringify({ temperature: temperature, frequency: frequency });
+        Serial.println("Enviando datos JSON: " + jsonData); // Depuración
+        res.send(jsonData);
+    });
+
+    // Iniciar el servidor en el puerto 80
+    var serverStarted = HTTPServer.start(80);
+    Serial.println("Servidor HTTP iniciado en el puerto 80: " + serverStarted);
+}
+
+function loop() {
+    // Aquí puedes agregar código que necesites ejecutar continuamente
+}
+```
+
+![imagen](https://github.com/user-attachments/assets/0ddb1e46-c75c-419e-bdca-1e93cb53dc21)
+
 
 9. Solución de Seguimiento de Activos: Tracker
 
@@ -591,7 +691,26 @@ A continuación, se detalla el funcionamiento principal del código:
 - **Accesibilidad Centralizada**: La interfaz web es accesible desde cualquier dispositivo dentro de la red, lo que facilita el monitoreo y la gestión de los activos de TI desde múltiples ubicaciones.
 - **Simplicidad en la Implementación**: El uso de sockets UDP y un servidor HTTP básico permite una implementación eficiente y de baja latencia, adecuada para aplicaciones de monitoreo en tiempo real.
 
-## 8. Conclusiones
+
+## 8. Trabajo en equipo
+Desde las actas de reunión, se establecieron los roles que cumpliría cada uno en el desarrollo del proyecto. Sin embargo, se reiteran aquí.
+
+**Santiago Gutiérrez:**
+- Desarrollo de las VLANs en las intranets Bogotá y Madrid
+- Desarrollo Wiki
+
+**Rafael Salcedo:**
+- Desarrollo comunicación Inter e Intra VLANs
+- Desarrollo enrutamiento, tunneling, VPN
+
+**Luis Ramírez:**
+- Desarrollo Servidores, Servicios de red. (HTTP,DNS)
+- Desarrollo Tracker App, server, dashboard.
+- Desarrollo Bonus.
+
+
+
+## 9. Conclusiones
 
 La implementación de una red dual-stack IPv4/IPv6 para el laboratorio de coexistencia de protocolos demostró ser una experiencia integral en el diseño, configuración y administración de una infraestructura de red moderna. A continuación, se presentan las conclusiones clave obtenidas durante el desarrollo del proyecto:
 
@@ -663,3 +782,5 @@ Este laboratorio demuestra la importancia de la migración progresiva a IPv6 en 
 [6] A. Tanenbaum and D. Wetherall, Computer Networks, 5th ed., Prentice Hall, 2011.
 
 [7] Juan M. Aranda. Slides. Disponible en OneNote.
+
+8] Cisco Systems, "Administrative Distance in Cisco Routers," Cisco Documentation, 2024. [Online]. Available: https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html
