@@ -77,6 +77,8 @@ La primera fase consistió en el diseño de una topología de red que soporta la
 
 Se desarrolló un esquema de direccionamiento detallado para ambas versiones de IP, basado en las necesidades de cada segmento de la red. Para IPv4, se utilizaron subredes específicas para cada VLAN, mientras que para IPv6 se asignaron prefijos únicos a cada sección de la red. Este esquema fue diseñado para garantizar una asignación eficiente de direcciones y asegurar la conectividad entre los dispositivos, cumpliendo con los estándares de diseño estructurado de redes [5].
 
+**Intranet BOG**
+
 El espacio de direccionamiento original asignado es 2001:1200:A16::/48, el cual se ha dividido en cuatro subredes IPv6 con prefijo /64 para soportar la autoconfiguración de direcciones (SLAAC). Esta configuración permite que los dispositivos generen sus direcciones automáticamente, aprovechando el amplio rango de direcciones que proporciona IPv6. Cada VLAN tiene una función específica dentro de la red, facilitando el control y la administración del tráfico.
 
 **Asignación de VLANs y Propósito**
@@ -86,6 +88,8 @@ El espacio de direccionamiento original asignado es 2001:1200:A16::/48, el cual 
 | VLAN Internal             | `2001:1200:A16:BB::/64` | `2001:1200:A16:BB::1`      |
 | VLAN Servers and Printers | `2001:1200:A16:CC::/64` | `2001:1200:A16:CC::1`      |
 | VLAN Nativa               | `2001:1200:A16:EE::/64` | `2001:1200:A16:EE::1`      |
+
+**Intranet MAD**
 
 El espacio de direccionamiento IPv6 original para la Intranet Madrid es 2001:1200:B26::/48, el cual se subdividió en cuatro subredes con prefijo /64. Este tamaño de subred permite la autoconfiguración de direcciones (SLAAC), optimizando la administración de dispositivos dentro de cada VLAN.
 
@@ -387,6 +391,31 @@ No se identificaron servicios adicionales más allá de los requeridos en el lab
 
 Ir a 4.4 Verificación de la solución de monitoreo (Tracker)
 
+## 6. Retos Presentados y Soluciones
+
+Finalizar
+
+## 7. Conclusiones
+
+La implementación de una red dual-stack IPv4/IPv6 para el laboratorio de coexistencia de protocolos demostró ser una experiencia integral en el diseño, configuración y administración de una infraestructura de red moderna. A continuación, se presentan las conclusiones clave obtenidas durante el desarrollo del proyecto:
+
+1. Coexistencia de IPv4 e IPv6
+La configuración de una red dual-stack mostró cómo ambos protocolos pueden operar en paralelo, garantizando la continuidad de los servicios en redes que todavía dependen de IPv4, mientras se facilita una transición gradual hacia IPv6. El uso de Dual Stack y Tunneling probó ser efectivo para asegurar la interoperabilidad entre dispositivos en redes distintas, mejorando la flexibilidad y escalabilidad de la red.
+
+2. Gestión y Automatización de Servicios
+La implementación de servicios de red como DHCP, DNS y HTTP permitió una administración eficiente y automatizada de las direcciones IP y la resolución de nombres, simplificando la conectividad para los usuarios en la red. Estas configuraciones reafirmaron la importancia de los servicios de red como elementos esenciales en entornos empresariales de mediana escala.
+
+3. Seguridad y Control de Acceso en Redes Corporativas
+La configuración de ACLs y VPN con IPsec garantizó la seguridad de la red al restringir el acceso a los recursos según el perfil de usuario y la ubicación. Estas medidas de seguridad demostraron ser esenciales para proteger los datos sensibles y mantener el control sobre las conexiones entrantes y salientes en un entorno empresarial.
+
+4. Monitoreo y Mantenimiento de Activos en Tiempo Real
+La solución de monitoreo Tracker evidenció el valor de contar con sistemas de supervisión en tiempo real para los activos informáticos críticos. La capacidad de recibir alertas en tiempo real y visualizar métricas clave permitió a los administradores de red mantener un control constante sobre el estado de los dispositivos, mejorando la respuesta ante posibles fallos o sobrecargas.
+
+5. Resolución de Problemas y Adaptabilidad en Configuraciones de Red Complejas
+Los retos enfrentados, como la configuración de túneles y VPN, y los ajustes en las reglas de ACLs, pusieron a prueba las habilidades de resolución de problemas en un entorno de red complejo. La experiencia adquirida refuerza la importancia de realizar diagnósticos detallados y ajustes precisos para resolver problemas de compatibilidad y conectividad.
+
+6. Preparación para la Migración a IPv6
+Este laboratorio demuestra la importancia de la migración progresiva a IPv6 en redes empresariales. La implementación de IPv6 y la comprensión de sus configuraciones y protocolos facilitarán la adopción futura del protocolo, garantizando la compatibilidad con el creciente número de dispositivos que requieren direcciones únicas en redes globales.
 
 
 
