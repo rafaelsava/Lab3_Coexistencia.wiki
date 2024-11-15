@@ -541,6 +541,56 @@ Como parte adicional del laboratorio, se implementó una funcionalidad para repr
 
 La implementación consistió en desarrollar una aplicación web que recibe los datos enviados por la Tracker App mediante sockets UDP y los muestra en una interfaz accesible desde cualquier dispositivo conectado a la red. La aplicación web está diseñada para actualizar automáticamente los datos cada segundo, proporcionando una visualización en tiempo real de las variables monitoreadas.
 
+**Descripción del Código de la Aplicación Tracker Web**
+
+A continuación, se detalla el funcionamiento principal del código:
+
+#### **1. Variables Globales**
+- `socket`: Objeto que maneja la comunicación UDP.
+- `count`: Contador para posibles usos futuros.
+- `temperature` y `frequency`: Variables para almacenar los datos recibidos de temperatura y frecuencia.
+
+#### **2. Función `setup()`**
+- **Inicialización del Socket UDP**:
+  - Se crea un nuevo socket UDP.
+  - Se define un manejador para el evento de recepción de datos (`onReceive`), que intenta parsear los datos recibidos como JSON. Si falla, asume que los datos están separados por comas (CSV) y los procesa en consecuencia.
+  - Se inicia el socket UDP en el puerto `9001`.
+
+- **Configuración del Servidor HTTP**:
+  - **Ruta Principal (`"/"`)**:
+    - Genera una página HTML que muestra los valores de temperatura y frecuencia.
+    - Incluye una metaetiqueta para auto-recargar la página cada segundo, asegurando la actualización en tiempo real.
+    - Dependiendo de los valores recibidos, muestra un mensaje indicando si los niveles son críticos o normales.
+  
+  - **Ruta de Datos (`"/data"`)**:
+    - Proporciona los datos actuales en formato JSON, lo que puede ser útil para integraciones adicionales o consumo por otras aplicaciones.
+  
+  - Se inicia el servidor HTTP en el puerto `80`.
+
+#### **3. Función `loop()`**
+- Actualmente vacía, pero está preparada para incluir código que necesite ejecutarse continuamente si es necesario en futuras implementaciones.
+
+### **Funcionamiento Detallado**
+
+1. **Recepción y Procesamiento de Datos**:
+   - Al recibir datos a través del socket UDP, la aplicación intenta parsear los datos como JSON para extraer las variables `temperature` y `frequency`.
+   - Si el formato JSON falla, se asume que los datos están en formato CSV y se dividen por comas para extraer los valores numéricos correspondientes.
+
+2. **Generación de la Página Web**:
+   - La ruta principal (`"/"`) del servidor HTTP genera una página HTML que muestra los valores de temperatura y frecuencia.
+   - Utiliza estilos CSS para mejorar la presentación visual y resaltar el estado de los niveles críticos en rojo o normales en verde.
+   - La página se actualiza automáticamente cada segundo mediante la metaetiqueta de auto-recarga, proporcionando una visualización en tiempo real de los datos monitoreados.
+
+3. **Acceso a Datos en Formato JSON**:
+   - La ruta `"/data"` permite acceder a los datos actuales en formato JSON, facilitando la integración con otras aplicaciones o servicios que puedan necesitar estos datos para análisis o reportes adicionales.
+
+### **Beneficios de la Implementación**
+
+- **Monitoreo en Tiempo Real**: La actualización automática de la página web permite a los administradores ver los datos más recientes sin necesidad de refrescar manualmente la página.
+- **Flexibilidad en el Formato de Datos**: La capacidad de manejar tanto JSON como CSV aumenta la robustez de la aplicación frente a diferentes formatos de envío de datos.
+- **Accesibilidad Centralizada**: La interfaz web es accesible desde cualquier dispositivo dentro de la red, lo que facilita el monitoreo y la gestión de los activos de TI desde múltiples ubicaciones.
+- **Simplicidad en la Implementación**: El uso de sockets UDP y un servidor HTTP básico permite una implementación eficiente y de baja latencia, adecuada para aplicaciones de monitoreo en tiempo real.
+
 ## 8. Conclusiones
 
 La implementación de una red dual-stack IPv4/IPv6 para el laboratorio de coexistencia de protocolos demostró ser una experiencia integral en el diseño, configuración y administración de una infraestructura de red moderna. A continuación, se presentan las conclusiones clave obtenidas durante el desarrollo del proyecto:
