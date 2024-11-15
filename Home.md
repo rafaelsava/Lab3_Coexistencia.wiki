@@ -527,8 +527,21 @@ Ir a 4.4 Verificación de la solución de monitoreo (Tracker)
 -   Reto: Durante la configuración de SLAAC con DHCPv6 Stateless, los dispositivos en algunas VLANs no obtenían correctamente las configuraciones de direccionamiento y DNS. Esto se debió a una incorrecta configuración de los flags en las interfaces de las VLANs, los cuales deben ser ajustados para que los dispositivos usen SLAAC junto con DHCPv6 Stateless.
 -   Solución: Se ajustaron los flags en las interfaces de las VLANs en el router y el MLS para asegurar que los dispositivos pudieran autoconfigurarse con SLAAC y, al mismo tiempo, recibir la configuración adicional de DNS a través de DHCPv6 Stateless. Esto se logró cambiando los flags A (Autonomous) y **O (Other Configuration), permitiendo que SLAAC manejara las direcciones IPv6 y DHCPv6 Stateless proporcionara el resto de la configuración.
 
+**Limitaciones de Cisco Packet Tracer en Programación**
 
-## 7. Conclusiones
+- Reto: Cisco Packet Tracer presenta limitaciones significativas en su apartado de programación, ya que no soporta las versiones más actuales y diversos lenguajes de programación como Python y JavaScript. Además, el IDE interno en el apartado de programación es muy limitado, y la separación de funciones en Cisco hace que la comunicación de ciertos aspectos sea una tarea compleja, sumado a la poca documentación disponible.
+
+- Solución: Para superar estas limitaciones, se recurrió a herramientas externas y se adaptaron las funcionalidades utilizando los lenguajes y versiones compatibles con Cisco Packet Tracer. Se utilizaron scripts básicos y se optimizaron las configuraciones dentro de las restricciones del simulador. Además, se consultaron fuentes externas y se colaboró con la comunidad para encontrar soluciones y compartir conocimientos que ayudaron a implementar las funcionalidades deseadas dentro del entorno limitado de Packet Tracer.
+
+## 7. Bonus: Visualización de Datos en una Página Web
+
+Como parte adicional del laboratorio, se implementó una funcionalidad para representar los datos enviados a través de sockets UDP en una página web accesible desde toda la topología de la red. Esta funcionalidad permite visualizar en tiempo real las variables críticas monitoreadas por la solución Tracker, mejorando la accesibilidad y gestión de la información para los administradores de la red.
+
+### **Descripción de la Implementación**
+
+La implementación consistió en desarrollar una aplicación web que recibe los datos enviados por la Tracker App mediante sockets UDP y los muestra en una interfaz accesible desde cualquier dispositivo conectado a la red. La aplicación web está diseñada para actualizar automáticamente los datos cada segundo, proporcionando una visualización en tiempo real de las variables monitoreadas.
+
+## 8. Conclusiones
 
 La implementación de una red dual-stack IPv4/IPv6 para el laboratorio de coexistencia de protocolos demostró ser una experiencia integral en el diseño, configuración y administración de una infraestructura de red moderna. A continuación, se presentan las conclusiones clave obtenidas durante el desarrollo del proyecto:
 
