@@ -2,15 +2,15 @@
 
 ## **Resumen**
 
-Este laboratorio se centra en la implementación de una red empresarial que soporta la coexistencia de IPv4 e IPv6, aprovechando tecnologías de LAN y WAN para brindar conectividad en una red corporativa. La topología se simuló en Cisco Packet Tracer, empleando un esquema de direccionamiento dual-stack (IPv4/IPv6) y configurando servicios esenciales de red como DHCP, DNS, y HTTP para facilitar la administración de dispositivos y la comunicación en la red.
+Este laboratorio se centra en la implementación de una red empresarial que soporta la coexistencia de IPv4 e IPv6, aprovechando tecnologías de LAN y WAN para brindar conectividad en una red corporativa. La topología se simuló en Cisco Packet Tracer, empleando un esquema de direccionamiento dual-stack (IPv4/IPv6) y configurando servicios esenciales de red como DHCP, DNS, HTTP, SNMP para facilitar la administración de dispositivos y la comunicación en la red.
 
-En este proyecto, se implementaron métodos de migración como Dual Stack y Tunneling para garantizar la interoperabilidad entre IPv4 e IPv6, asegurando la conectividad entre dispositivos que utilizan diferentes versiones del protocolo IP [1]. Además, se configuró una VPN basada en IPsec para habilitar una conexión segura entre las distintas intranets, protegiendo el tráfico de datos en la red [2].
+En este proyecto, se implementaron métodos de migración como Tunneling para garantizar la interoperabilidad entre IPv4 e IPv6, asegurando la conectividad entre dispositivos que utilizan diferentes versiones del protocolo IP. Además, se configuró una VPN basada en IPsec para habilitar una conexión segura entre las distintas intranets, protegiendo el tráfico de datos en la red.
 
-Para el monitoreo de activos de TI en tiempo real, se desarrolló una solución llamada Tracker, que emplea sockets para la comunicación entre aplicaciones ubicadas en distintas partes de la red. Esta solución permite a los administradores monitorear variables críticas de los dispositivos, como la temperatura y la velocidad del procesador, y recibir alertas en caso de valores fuera del rango esperado [3].
+Para el monitoreo de activos de TI en tiempo real, se desarrolló una solución llamada Tracker, que emplea sockets para la comunicación entre aplicaciones ubicadas en distintas partes de la red. Esta solución permite a los administradores monitorear variables críticas de los dispositivos, como la temperatura y la velocidad del procesador, y recibir alertas en caso de valores fuera del rango esperado.
 
-El laboratorio también incluyó configuraciones avanzadas de seguridad mediante el uso de Access Control Lists (ACLs) para restringir el acceso a servicios en función de los perfiles de usuario. Estas listas de control de acceso fueron configuradas en los routers de las intranets para asegurar que los dispositivos en segmentos específicos solo accedan a los servicios permitidos [4].
+El laboratorio también incluyó configuraciones avanzadas de seguridad mediante el uso de Access Control Lists (ACLs) para restringir el acceso a servicios en función de los perfiles de usuario. Estas listas de control de acceso fueron configuradas en los routers de las intranets para asegurar que los dispositivos en segmentos específicos solo accedan a los servicios permitidos.
 
-Este proyecto no solo proporciona una red robusta y segura, sino que también demuestra la importancia de la coexistencia de IPv4 e IPv6 en entornos empresariales modernos. La infraestructura implementada permite una transición gradual a IPv6 mientras se mantiene la compatibilidad con sistemas y servicios basados en IPv4, lo cual es esencial en la era actual de redes heterogéneas [5].
+Este proyecto no solo proporciona una red robusta y segura, sino que también demuestra la importancia de la coexistencia de IPv4 e IPv6 en entornos empresariales modernos. La infraestructura implementada permite una transición gradual a IPv6 mientras se mantiene la compatibilidad con sistemas y servicios basados en IPv4, lo cual es esencial en la era actual de redes heterogéneas.
 
 ## 1. Introducción 
 
@@ -22,7 +22,7 @@ Además de la configuración de dual-stack, se han implementado métodos de migr
 
 Una característica innovadora de este laboratorio es la implementación de la solución Tracker, una aplicación de monitoreo en tiempo real que permite seguir el estado de los activos informáticos en la red. Esta solución se basa en la comunicación a través de sockets y permite monitorear variables críticas como la temperatura y la velocidad del procesador, generando alertas cuando los valores superan los umbrales establecidos [3].
 
-Este proyecto demuestra la importancia de diseñar una infraestructura de red capaz de soportar tanto IPv4 como IPv6, lo cual es crucial para asegurar la conectividad y escalabilidad en entornos empresariales modernos. Al finalizar el laboratorio, los participantes habrán adquirido experiencia práctica en la configuración y gestión de redes dual-stack, implementando mecanismos de seguridad avanzados y desarrollando soluciones de monitoreo remoto en un entorno de simulación realista [6].
+Este proyecto demuestra la importancia de diseñar una infraestructura de red capaz de soportar tanto IPv4 como IPv6, lo cual es crucial para asegurar la conectividad y escalabilidad en entornos empresariales modernos [6].
 
 ## 2. Objetivos
 
@@ -75,11 +75,15 @@ La primera fase consistió en el diseño de una topología de red que soporta la
 
 
 
-Se desarrolló un esquema de direccionamiento detallado para ambas versiones de IP, basado en las necesidades de cada segmento de la red. Para IPv4, se utilizaron subredes específicas para cada VLAN, mientras que para IPv6 se asignaron prefijos únicos a cada sección de la red. Este esquema fue diseñado para garantizar una asignación eficiente de direcciones y asegurar la conectividad entre los dispositivos, cumpliendo con los estándares de diseño estructurado de redes [5].
+Se desarrolló un esquema de direccionamiento detallado para ambas versiones de IP, basado en las necesidades de cada segmento de la red. Para IPv4, se utilizaron subredes específicas para cada VLAN, mientras que para IPv6 se asignaron prefijos únicos a cada sección de la red. Este esquema fue diseñado para garantizar una asignación eficiente de direcciones y asegurar la conectividad entre los dispositivos, cumpliendo con los estándares de diseño estructurado de redes [7].
 
 **Intranet BOG**
-
-El espacio de direccionamiento original asignado es 2001:1200:A16::/48, el cual se ha dividido en cuatro subredes IPv6 con prefijo /64 para soportar la autoconfiguración de direcciones (SLAAC). Esta configuración permite que los dispositivos generen sus direcciones automáticamente, aprovechando el amplio rango de direcciones que proporciona IPv6. Cada VLAN tiene una función específica dentro de la red, facilitando el control y la administración del tráfico.
+El espacio de direccionamiento original asignado es 2001:1200:A16::/48, que se ha dividido en cuatro subredes IPv6 con prefijo /64 para soportar la autoconfiguración de direcciones (SLAAC). Esta configuración permite que los dispositivos generen sus direcciones automáticamente, aprovechando el amplio rango de direcciones que proporciona IPv6. Cada VLAN tiene una función específica dentro de la red, lo que facilita el control y la administración del tráfico.
+Asignación de VLANs y Propósito
+1.	VLAN Guest (2001:1200:A16:AA::/64): Asignada para dispositivos de invitados, proporcionando un segmento de red aislado para mejorar la seguridad.
+2.	VLAN Internal (2001:1200:A16:BB::/64): Usada para los dispositivos internos de la organización, donde se requiere acceso regular y seguro a los recursos de la red.
+3.	VLAN Servers and Printers (2001:1200:A16:CC::/64): Dedicada a servidores e impresoras, lo cual permite aplicar políticas de seguridad específicas y segmentar los recursos críticos.
+4.	VLAN Nativa (2001:1200:A16:EE::/64): Reservada para la administración y conexiones predeterminadas de la red, ofreciendo un espacio flexible para la gestión.
 
 **Asignación de VLANs y Propósito**
 | Subnet Description        | Network Address/CIDR     | First Usable Host Address  |
@@ -109,6 +113,53 @@ El espacio de direccionamiento IPv6 original para la Intranet Madrid es 2001:120
 | VLAN Servers and Printers  | `2001:1200:B26:70::/64`    | `2001:1200:B26:70::1`         |
 | VLAN Nativa                | `2001:1200:B26:70::/64`    | `2001:1200:B26:70::1`         |
 
+**Internet**
+
+Para asignar direcciones IP a 10 interfaces en la zona de routers, se partió de un espacio de direccionamiento original de 192.0.6.0/24. Un prefijo /24 permite hasta 256 direcciones IP, pero como se necesitaban subredes más pequeñas y específicas para conexiones punto a punto entre interfaces, se optó por dividir el espacio en subredes de prefijo /30.
+
+Cada subred /30 proporciona 4 direcciones (2 de ellas asignables a dispositivos y 2 reservadas: una para la red y otra para el broadcast). Esto es ideal para enlaces punto a punto, ya que solo se requieren dos direcciones utilizables por subred. Para cubrir 10 interfaces, se crearon 5 subredes /30, cubriendo así todas las interfaces necesarias.
+
+Cálculo de las Subredes
+A partir del prefijo /24, dividir en subredes /30 implica ir incrementando en bloques de 4 direcciones en el cuarto octeto. Esto genera las siguientes subredes:
+
+Network Address: 192.0.6.0
+First Usable Host: 192.0.6.1
+Second Usable Host: 192.0.6.2
+Broadcast: 192.0.6.3
+192.0.6.4/30
+
+Network Address: 192.0.6.4
+First Usable Host: 192.0.6.5
+Second Usable Host: 192.0.6.6
+Broadcast: 192.0.6.7
+192.0.6.8/30
+
+Network Address: 192.0.6.8
+First Usable Host: 192.0.6.9
+Second Usable Host: 192.0.6.10
+Broadcast: 192.0.6.11
+192.0.6.12/30
+
+Network Address: 192.0.6.12
+First Usable Host: 192.0.6.13
+Second Usable Host: 192.0.6.14
+Broadcast: 192.0.6.15
+192.0.6.16/30
+
+Network Address: 192.0.6.16
+First Usable Host: 192.0.6.17
+Second Usable Host: 192.0.6.18
+Broadcast: 192.0.6.19
+
+| Subnet Description | Network Address/CIDR | First Usable Host Address | Second Usable Host Address | Broadcast Address |
+|--------------------|----------------------|---------------------------|----------------------------|-------------------|
+| Subnet 1          | 192.0.6.0/30         | 192.0.6.1                 | 192.0.6.2                  | 192.0.6.3        |
+| Subnet 2          | 192.0.6.4/30         | 192.0.6.5                 | 192.0.6.6                  | 192.0.6.7        |
+| Subnet 3          | 192.0.6.8/30         | 192.0.6.9                 | 192.0.6.10                 | 192.0.6.11       |
+| Subnet 4          | 192.0.6.12/30        | 192.0.6.13                | 192.0.6.14                 | 192.0.6.15       |
+| Subnet 5          | 192.0.6.16/30        | 192.0.6.17                | 192.0.6.18                 | 192.0.6.19       |
+
+
 ### 3.3 Configuración de VLANs y Trunks
 
 ![show vlan brief SW1_Intranet](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/show_vlan_brief_SW_BOG.png)
@@ -122,120 +173,181 @@ Para segmentar la red, se configuraron varias VLANs en los switches de cada intr
 3. **VLAN de Servidores**: Para los servidores críticos.
 4. **VLAN Nativa**: Para administración y tráfico de gestión.
 
-### 3.4 Configuración de Servicios de Red
+### 3.4 Enrutamiento y comunicación Inter e Intra VLANs
+
+**Intranet BOG**
+- Las Intranet BOG cuenta con cuatro VLANs (Guest, Internal, Server/Printer, Native). Para gestionar el tráfico entre VLANs y permitir la comunicación inter VLAN, se configuraron enlaces troncales en las interfaces que interconectan los switches y el router R1_BOG.
+- El protocolo IEEE 802.1q se emplea para el etiquetado de VLANs en los enlaces troncales. En el router R1_BOG, se configuraron subinterfaces para cada VLAN, asignando una subinterfaz para cada ID de VLAN, permitiendo así el enrutamiento entre VLANs mediante Inter-VLAN Routing.
+
+**Intranet MAD**
+- En la Intranet MAD, también se implementaron cuatro VLANs y se cuenta con un switch de capa 3 (Multilayer Switch 3560-24PS) .
+- A pesar de la presencia de un switch de capa 3, el enrutamiento entre VLANs en esta intranet es gestionado por el router R2_ESP. Al igual que en la Intranet BOG, se utilizaron enlaces troncales en las interfaces que conectan los switches, y el protocolo IEEE 802.1q se configuró en las interfaces de enlace troncal para el etiquetado de VLANs.
+
+**Configuración de Protocolos de Enrutamiento en la Zona de Enrutadores**
+
+Zona de Routers (ISP)
+- En la zona de routers (ISP), debido a los requisitos de conectividad y escalabilidad, se optó por una configuración de protocolos de enrutamiento híbrida, donde:
+	- Las interfaces superiores de los routers están configuradas con EIGRP para la comunicación con otros routers en la red superior.
+	 - Las interfaces inferiores están configuradas con OSPF para conectar los routers con las intranets.
+	 - 
+- En los routers ISP_NET e ISP_FL, que poseen interfaces involucradas en ambos protocolos (EIGRP y OSPF), se configuró redistribución de rutas entre ambos protocolos. Esto permite que las redes gestionadas por EIGRP sean accesibles desde las redes OSPF y viceversa, facilitando una integración fluida de los dominios de enrutamiento.
+
+**Configuración de EIGRP para IPv6 en R1_BOG y R2_ESP**
+
+•	En los routers de borde de las intranets, R1_BOG y R2_ESP, se configuró EIGRP para IPv6 en las interfaces que conectan estas intranets a la zona de routers. Esto permite que las redes IPv6 de cada intranet se comuniquen con la zona de routers mediante EIGRP, mejorando la interoperabilidad en la red y facilitando la administración del tráfico IPv6. Además, se eligió EIGRP, basándose en la tabla de las distancias administrativas. [8]
+
+### 3.5 Configuración de Servicios de Red
 
 Se configuraron servicios esenciales para el correcto funcionamiento de la red y la administración de los dispositivos:
 
-* **DHCP**: Configurado en el servidor de cada intranet para la asignación dinámica de direcciones IPv4 a dispositivos en las VLANs de invitados e internos.
+
+* **Servicios de asignación**
+
+En la Intranets, que están configurada exclusivamente con direcciones IPv6, se ha implementado un esquema de direccionamiento que asigna direcciones IPv6 estáticas a dispositivos críticos, como servidores, mientras que el resto de dispositivos utilizan autoconfiguración sin estado (SLAAC) complementada con DHCPv6 Stateless. Esta combinación permite una asignación eficiente y flexible, adaptada a las necesidades de la red. A continuación, se detalla la justificación y configuración de los servicios de red para garantizar una implementación optimizada. Sin embargo debido a las limitaciones encontradas con el simulador, las VLANs Guest e Internal reciben las direcciones del Server_DHCP conectado dentro de la intranet, las demas VLANs tienen configurado los servicios adicionales como DNS, en una pool en el Router. En la Intranet Madrid, al no tener un Server DHCP, se configuraron pool en su Router.
+Justificación del Uso de SLAAC con DHCPv6 Stateless
+Se ha elegido SLAAC con DHCPv6 Stateless en lugar de otros métodos de asignación debido a varias razones clave:
+1.	Simplicidad y Flexibilidad en la Autoconfiguración:
+o	SLAAC permite que los dispositivos autoconfiguren sus direcciones IPv6 basándose en el prefijo de red anunciado por el router. Esto reduce la carga administrativa y elimina la necesidad de una configuración manual para cada dispositivo en la red.
+o	DHCPv6 Stateless complementa esta autoconfiguración al proporcionar parámetros de configuración adicionales, como las direcciones de servidores DNS, necesarios para la resolución de nombres de dominio y el acceso a servicios web externos. Esta configuración es ideal en un entorno IPv6 que depende de la conectividad entre distintas redes y del uso de nombres de dominio.
+2.	Eficiencia en la Administración de Red sin Sobrecarga Centralizada:
+o	A diferencia de DHCPv6 Stateful, que requiere que el servidor DHCPv6 asigne y administre cada dirección IP, DHCPv6 Stateless permite a los dispositivos autoconfigurarse sus direcciones y recibir únicamente la configuración adicional necesaria. Esto simplifica la gestión de la red al eliminar la necesidad de monitorear o rastrear cada dirección IP de manera centralizada.
+o	Además, la escalabilidad es alta, ya que SLAAC con DHCPv6 Stateless permite que se añadan nuevos dispositivos a la red sin necesidad de configuraciones adicionales en el servidor DHCP.
+
+
+**Configuración de Servicios en los Dispositivos Requeridos**
+
+Para implementar la asignación eficiente en esta red, se configuran los siguientes servicios en los terminales designados:
+1.	Router de Salida o Server0:
+o	Configurar el Router de Salida o Server0 para enviar anuncios de router (RA) que contengan el prefijo de red, habilitando SLAAC para que los dispositivos en la red puedan autoconfigurarse sus direcciones IPv6.
+o	Configurar DHCPv6 Stateless en Server0 para proporcionar información adicional, como las direcciones de servidores DNS. Esta configuración es crucial para que los dispositivos puedan resolver nombres de dominio y acceder a recursos en otras redes.
+2.	Dispositivos Críticos con Direcciones Estáticas:
+o	Los dispositivos críticos, como Server0 y otros recursos importantes en la red, deben tener direcciones IPv6 estáticas configuradas manualmente. Esto garantiza que sus direcciones permanezcan constantes y accesibles para el resto de la red.
+
+
 
 **Configuración los pools DHCPv6 para cada VLAN.**
 
 **Router R1_BOG**
 
 ```
-R1_BOG(config)# ipv6 dhcp pool VLAN_Guest
-R1_BOG(config-dhcpv6)# address prefix 2001:1200:A16:AA::/64
-R1_BOG(config-dhcpv6)# dns-server 2001:1200:C16:1::3
-R1_BOG(config-dhcpv6)# exit
-
-R1_BOG(config)# ipv6 dhcp pool VLAN_Internal
-R1_BOG(config-dhcpv6)# address prefix 2001:1200:A16:BB::/64
-R1_BOG(config-dhcpv6)# dns-server 2001:1200:C16:1::3
-R1_BOG(config-dhcpv6)# exit
-
-R1_BOG(config)# ipv6 dhcp pool VLAN_Servers
-R1_BOG(config-dhcpv6)# address prefix 2001:1200:A16:CC::/64
-R1_BOG(config-dhcpv6)# dns-server 2001:1200:C16:1::3
-R1_BOG(config-dhcpv6)# exit
-
-R1_BOG(config)# ipv6 dhcp pool VLAN_Native
-R1_BOG(config-dhcpv6)# address prefix 2001:1200:A16:EE::/64
-R1_BOG(config-dhcpv6)# dns-server 2001:1200:C16:1::3
-R1_BOG(config-dhcpv6)# exit
+interface FastEthernet0/x
+ ipv6 nd other-config-flag
+ ipv6 dhcp server dnsVLANs
+!
+ipv6 dhcp pool dnsVLANs
+ dns-server 2001:1200:C16:1::3
 ```
 R2_ESP
 
 ```
-R2_ESP(config)# ipv6 dhcp pool VLAN_Guest
-R2_ESP(config-dhcpv6)# address prefix 2001:1200:B26:50::/64
-R2_ESP(config-dhcpv6)# dns-server 2001:1200:C16:1::3
-R2_ESP(config-dhcpv6)# exit
-
-R2_ESP(config)# ipv6 dhcp pool VLAN_Internal
-R2_ESP(config-dhcpv6)# address prefix 2001:1200:B26:60::/64
-R2_ESP(config-dhcpv6)# dns-server 2001:1200:C16:1::3
-R2_ESP(config-dhcpv6)# exit
-
-R2_ESP(config)# ipv6 dhcp pool VLAN_Servers
-R2_ESP(config-dhcpv6)# address prefix 2001:1200:B26:70::/64
-R2_ESP(config-dhcpv6)# dns-server 2001:1200:C16:1::3
-R2_ESP(config-dhcpv6)# exit
-
-R2_ESP(config)# ipv6 dhcp pool VLAN_Native
-R2_ESP(config-dhcpv6)# address prefix 2001:1200:B26:80::/64
-R2_ESP(config-dhcpv6)# dns-server 2001:1200:C16:1::3
-R2_ESP(config-dhcpv6)# exit
+interface FastEthernet0/x
+ ipv6 nd other-config-flag
+ ipv6 dhcp server dnsVLANs
+!
+ipv6 dhcp pool dnsVLANs
+ dns-server 2001:1200:C16:1::3
 ```
 
 * **DNS**: Configurado en el servidor DNS de la DMZ para resolver nombres de dominio internos y facilitar el acceso a servicios mediante nombres en lugar de direcciones IP.
-
-**Verificación de Configuración DNS con nslookup**
-
-![nslookup](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/nslookup.png)
 
 **Configuración DNS**
 
 ![DNS](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/DNS.png)
 
-* **HTTP/HTTPS**: Configuración del servidor web en la DMZ para ofrecer servicios web y permitir el acceso según las restricciones establecidas en la guía del laboratorio [1].
+* **HTTP/HTTPS**: Configuración del servidor web en la DMZ para ofrecer servicios web.
 
-### 3.5 Implementación de Dual Stack y Tunneling para Migración
+**Configuración HTTP/HTTPS**
+![imagen](https://github.com/user-attachments/assets/88821781-d4f8-4158-b602-7e8274d6a8b0)
 
-**Coexistencia del tráfico dual-stack**
+**Configuración SNMP**
 
-**Ping desde PC2 a PC7**
+```
+snmp-server community read RO
+snmp-server community write RW
+```
 
-![ping PC2 a PC7](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/ping%20PC2%20a%20PC7.png)
 
-**Ping desde PC7 a PC2**
-
-![Ping desde PC7 a PC2](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/ping%20PC7%20a%20PC2.png)
+### 3.6 Implementación métodos de Migración
 
 Para permitir la coexistencia de IPv4 e IPv6, se aplicaron los siguientes métodos de migración:
 
-* **Dual Stack**: Configuración en routers y dispositivos clave para soportar ambos protocolos simultáneamente, permitiendo la comunicación en IPv4 e IPv6 según sea necesario.
+* **Tunneling IPv6 sobre IPv4**: Se implementó un túnel para encapsular tráfico IPv6 dentro de paquetes IPv4, asegurando la conectividad entre segmentos IPv6 a través de una red basada en IPv4.Este, se implementó en los enrutadores Dual-Stack que manejaban direccion IPv4 en unas interfaces e IPv6 en otras, en este caso los router ISP_BOG e ISP_ESP.
 
-* **Tunneling IPv6 sobre IPv4**: Se implementó un túnel para encapsular tráfico IPv6 dentro de paquetes IPv4, asegurando la conectividad entre segmentos IPv6 a través de una red basada en IPv4 [5].
+ISP_BOG
 
-### 3.6 Configuración de Seguridad con VPN y ACLs
+```
+interface Tunnel0
+ no ip address
+ mtu 1476
+ ipv6 address 2001:1200:E16:1::1/64
+ ipv6 eigrp 100
+ tunnel source Serial0/0/1
+ tunnel destination 192.0.6.14
+ tunnel mode ipv6ip
+```
+ISP_ESP
+```
+interface Tunnel0
+ no ip address
+ mtu 1476
+ ipv6 address 2001:1200:E16:1::2/64
+ ipv6 eigrp 100
+ tunnel source Serial0/0/1
+ tunnel destination 192.0.6.1
+ tunnel mode ipv6ip
+```
+
+
+### 3.7 Configuración de Seguridad con VPN y ACLs
 
 **Configuración IPsec**
 
+A pesar de que el tunel IPsec, debería ser configurado en los routers que conectan las intranets, es decir, R1 BOG y R2 ESP, algunas limitaciones en el software y la versión del enrutador, hicieron configurarlo en los ISP ESP y BOG que manejan direcciones IPv4. 
+
+ISP_BOG
+
 ![IPsec](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/IPsec.png)
 
-**Tráfico IPsec**
+ISP_ESP
 
-![trafico IPsec](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/trafico%20IPsec.png)
+![imagen](https://github.com/user-attachments/assets/11597c2f-16ea-4f7c-9a3c-f79e5e0c42be)
+
 
 **Reglas de las ACLs** 
 
+R1_BOG
+
 ![ACLs](https://github.com/rafaelsava/Lab3_Coexistencia/blob/main/Im%C3%A1genes/ACLs.png)
 
-Para proteger las comunicaciones entre las intranets y la DMZ, se configuró una VPN basada en IPsec entre los routers de las distintas ubicaciones. Esta configuración asegura que los datos sensibles se transmitan de manera cifrada y autenticada. Adicionalmente, se aplicaron Access Control Lists (ACLs) para restringir el acceso a ciertos servicios, como HTTP y HTTPS, según el perfil de usuario y la ubicación en la red [2].
+R2_ESP
 
-### 3.7  Implementación de la Aplicación de Monitoreo (Tracker)
+![imagen](https://github.com/user-attachments/assets/5aad51a8-5b6a-4991-a06d-47bd570bf7bb)
+
+
+Para proteger las comunicaciones entre las intranets y la DMZ, se configuró una VPN basada en IPsec entre los routers de las distintas ubicaciones. Esta configuración asegura que los datos sensibles se transmitan de manera cifrada y autenticada. Adicionalmente, se aplicaron Access Control Lists (ACLs) para restringir el acceso a ciertos servicios, como HTTP,HTTPS y SNMP, según el perfil de usuario y la ubicación en la red [2].
+
+### 3.8  Implementación de la Aplicación de Monitoreo (Tracker)
 
 Se desarrolló e implementó la solución Tracker, una aplicación de monitoreo que permite seguir en tiempo real el estado de los activos informáticos en la red. La aplicación se configuró en tres componentes principales:
 
 * **Tracker App**: Ubicada en PC4 en la Intranet Bogotá, esta aplicación genera y envía datos de temperatura y velocidad del procesador al servidor de monitoreo.
 * **Tracker Server**: Ubicado en la DMZ, recibe los datos de la Tracker App y los retransmite al dashboard de monitoreo.
-* **Tracker Dashboard**: Ubicado en PC7 en la Intranet Madrid, donde los técnicos pueden visualizar los datos de monitoreo y recibir alertas si las variables superan los límites establecidos [3].
+* **Tracker Dashboard**: Ubicado en PC7 en la Intranet Madrid, donde los técnicos pueden visualizar los datos de monitoreo y recibir alertas si las variables superan los límites establecidos.
 
 Las aplicaciones se comunican mediante sockets, lo que permite la transmisión de datos en tiempo real entre los componentes de la solución de monitoreo.
 
-### 3.8 Pruebas de Conectividad y Seguridad
+Para esta solución, la mejor opción es utilizar sockets UDP en lugar de sockets TCP por las siguientes razones:
 
-Finalmente, se realizaron pruebas de conectividad para verificar el correcto funcionamiento de la topología y la configuración de las VLANs y el enrutamiento inter-VLAN. Se llevaron a cabo pruebas de ping y verificación de rutas entre los dispositivos en las diferentes VLANs y segmentos de la red. Además, se evaluó la efectividad de las configuraciones de seguridad mediante pruebas de acceso a servicios restringidos y verificación de la funcionalidad de la VPN y las ACLs [4].
+   - Velocidad y Eficiencia: UDP es más rápido que TCP porque es un protocolo sin conexión. En este caso, las mediciones son enviadas cada segundo, por lo que es necesario un sistema rápido y de baja latencia que no necesite establecer y cerrar conexiones constantemente.
+
+- Requerimientos de Seguimiento en Tiempo Real: La pérdida ocasional de un paquete de medición no es crítica para este tipo de aplicación de monitoreo en tiempo real. Como el sistema envía actualizaciones cada segundo, un paquete perdido es reemplazado rápidamente por el siguiente, lo cual hace que UDP sea una opción más adecuada.
+
+- Simetría en la Comunicación: UDP permite que los mensajes se envíen sin necesidad de un estado de conexión continuo, lo cual simplifica la implementación en un sistema que solo envía datos constantemente desde un origen a un destino (de la "Tracker App" al "Tracker Server" y luego al "Tracker Dashboard").
+
+
+
+En la sección de verificación se aprecia tanto la configuración como el funcionamiento del Tracker.
+
 
 ## 4. Resultados de Configuración y Verificación
 
@@ -266,10 +378,12 @@ Evidencia: Ping desde dispositivos desde diferentes VLANs
 
 ![WhatsApp Image 2024-11-14 at 13 41 22_91a48e13](https://github.com/user-attachments/assets/0e26358f-4f3d-4919-b2e4-f7865bb3888e)
 
-#### **4.1.3 Pruebas de Dual Stack (IPv4 e IPv6)**
-Se ejecutaron ping para direcciones IPv4 e IPv6 entre dispositivos configurados en dual-stack.
+#### **4.1.3 Pruebas de Tunneling**
 
-Resultado: La red soporta correctamente la coexistencia de IPv4 e IPv6, permitiendo que los dispositivos dual-stack se comuniquen utilizando ambas versiones de IP.
+Evidencia: ping a la dirección del túnel.
+
+![imagen](https://github.com/user-attachments/assets/758d7218-37e2-4703-b5b7-760ff2fa1ef7)
+
 
 ### **4.2. Verificación de Servicios de Red**
 
@@ -287,9 +401,12 @@ Evidencia: Verificación DHCP
 
 Se utilizó el comando nslookup en dispositivos cliente para comprobar la resolución de nombres de dominio internos.
 
+![Sin título](https://github.com/user-attachments/assets/4927db0f-6ae4-4a49-8d70-d183c7ab7b18)
+
+
 Resultado: Los nombres de dominio internos se resuelven en las direcciones IP correspondientes, confirmando la configuración correcta del servidor DNS.
 
-#### **4.2.3 Verificación del Servicio HTTP/HTTPS**
+#### **4.2.3 Verificación del Servicio HTTP/HTTPS y ACLs para el acceso a los mismos**
 
 Se probó el acceso al servidor web desde dispositivos con permisos de acceso a través de HTTP y HTTPS, según las restricciones configuradas.
 
@@ -317,15 +434,12 @@ Acceder HTTPs Guest
 
 #### **4.3.1 Verificación de la VPN IPsec**
 
-Se verificó que el tráfico entre las intranets y la DMZ está protegido mediante una VPN basada en IPsec.
+Se verificó que el tráfico de internet está protegido mediante una VPN basada en IPsec.
+
+![imagen](https://github.com/user-attachments/assets/0ac13ac6-c62c-44a3-8fa2-372d6f4de0b9)
 
 Resultado: El tráfico de datos entre las distintas intranets está cifrado correctamente, asegurando la confidencialidad y autenticidad de la información transmitida.
 
-#### **4.3.2 Verificación de ACLs**
-
-Se realizaron pruebas de acceso a servicios restringidos para verificar la efectividad de las ACLs configuradas en los routers.
-
-Resultado: Las ACLs restringen el acceso a los servicios según lo especificado, permitiendo o bloqueando el tráfico de acuerdo a las reglas definidas.
 
 ### **4.4. Verificación de la Solución de Monitoreo (Tracker)**
 
@@ -335,20 +449,19 @@ La Tracker App en PC4 fue configurada para enviar datos de temperatura y velocid
 
 Resultado: La Tracker App envía los datos de monitoreo en tiempo real al servidor, confirmando su operatividad.
 
-Evidencia: Tracker app, UDP sending
+Evidencia: Tracker app, UDP enviando
 
 ![WhatsApp Image 2024-11-14 at 13 53 45_468350cb](https://github.com/user-attachments/assets/381654e0-ca99-4041-bc7c-d19061a8843d)
 
-PC7 UDP receiving
+Tracker server recibiendo y enviando 
+
+![imagen](https://github.com/user-attachments/assets/8e99d9cc-0718-446e-8071-6896517d48d1)
+
+
+PC7 UDP recibiendo
 
 ![WhatsApp Image 2024-11-14 at 13 57 42_0bb317ac](https://github.com/user-attachments/assets/5b240e4f-e072-433f-8f98-7ec06caa7951)
 
-#### **4.4.2 Prueba del Dashboard de Monitoreo**
-
-El Tracker Dashboard en PC7 recibe y muestra las lecturas enviadas por la Tracker App, generando alertas cuando los valores superan los umbrales establecidos.
-
-Resultado: Las lecturas de monitoreo y alertas aparecen correctamente en el dashboard, confirmando que la solución de monitoreo funciona como se esperaba.
-Evidencia:
 
 ## 5. Respuestas a Preguntas Guía del Procedimiento
 
@@ -393,7 +506,16 @@ Ir a 4.4 Verificación de la solución de monitoreo (Tracker)
 
 ## 6. Retos Presentados y Soluciones
 
-Finalizar
+**Compatibilidad de IPv6 en el Switch 2960**
+
+-   Reto: Los switches Cisco 2960 utilizados en la topología no soportan IPv6, lo cual dificultaba la implementación de una red IPv6 completa en las VLANs conectadas a estos dispositivos.
+-   Solución: Para abordar esta limitación, se implementaron configuraciones alternativas y se revisaron tutoriales específicos. Un recurso útil fue el video tutorial “[Cisco 2960 IPv6 Workaround](https://www.youtube.com/watch?v=STyTGOW_ils&ab_channel=FaceITNet)” de FaceIT Net, el cual mostró cómo optimizar el flujo de tráfico IPv6 en redes que incluyen switches sin soporte directo para IPv6. 
+
+**Error en SLAAC con DHCPv6 Stateless**
+
+-   Reto: Durante la configuración de SLAAC con DHCPv6 Stateless, los dispositivos en algunas VLANs no obtenían correctamente las configuraciones de direccionamiento y DNS. Esto se debió a una incorrecta configuración de los flags en las interfaces de las VLANs, los cuales deben ser ajustados para que los dispositivos usen SLAAC junto con DHCPv6 Stateless.
+-   Solución: Se ajustaron los flags en las interfaces de las VLANs en el router y el MLS para asegurar que los dispositivos pudieran autoconfigurarse con SLAAC y, al mismo tiempo, recibir la configuración adicional de DNS a través de DHCPv6 Stateless. Esto se logró cambiando los flags A (Autonomous) y **O (Other Configuration), permitiendo que SLAAC manejara las direcciones IPv6 y DHCPv6 Stateless proporcionara el resto de la configuración.
+
 
 ## 7. Conclusiones
 
@@ -465,3 +587,5 @@ Este laboratorio demuestra la importancia de la migración progresiva a IPv6 en 
 [5] A. Tanenbaum and D. Wetherall, Computer Networks, 5th ed. Prentice Hall, 2011.
 
 [6] A. Tanenbaum and D. Wetherall, Computer Networks, 5th ed., Prentice Hall, 2011.
+
+[7] Juan M. Aranda. Slides. Disponible en OneNote.
