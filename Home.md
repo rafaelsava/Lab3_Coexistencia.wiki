@@ -430,6 +430,17 @@ Acceder HTTPs Guest
 
 ![WhatsApp Image 2024-11-14 at 13 49 05_17209db3](https://github.com/user-attachments/assets/1ea394e9-511e-40b8-b182-892159e2653d)
 
+#### **4.2.4 Verificación SNMP**
+
+Evidencia: GET
+![imagen](https://github.com/user-attachments/assets/ce666171-f4da-4e18-8ad5-ae2a75088136)
+
+Evidencia: SET
+
+![imagen](https://github.com/user-attachments/assets/41a41800-6939-47df-bffc-1151b2d44e7d)
+
+
+
 ### **4.3. Verificación de Seguridad**
 
 #### **4.3.1 Verificación de la VPN IPsec**
